@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="deck-version" content="2026-12-10.1">
+<meta name="description" content="สรุปข้อเสนอโครงการศูนย์นวัตกรรมด้านปัญญาประดิษฐ์และหุ่นยนต์ มหาวิทยาลัยแม่ฟ้าหลวง (MFU-ARIC) ปีงบประมาณ 2571-2575">
+<link rel="icon" type="image/svg+xml" href="aric_logo_mark.svg">
+<title>MFU-ARIC · ข้อเสนอโครงการต่อปลัดกระทรวง อว.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ink:#1C1610; --ink2:#4A3F33; --mute:#6A5B4C;
+  --red:#7A1C1C; --red-d:#500000; --red-m:#93433F; --red-l:#C8102E;
+  --cream:#FAF6EE; --cream2:#F3ECE0; --hi:#FFF0D2;
+  --rule:#D6C9B3; --rule2:#EBE2D1;
+  --gold:#A87A2C; --gold2:#8E6420; --sun:#E4B04A; --tan:#C9A87A;
+  --blue:#2E5F7A;
+  --sans:'Prompt',"Leelawadee UI",Tahoma,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#241E18;color:var(--ink);font-family:var(--sans);font-size:14px}
+::selection{background:var(--sun);color:var(--ink)}
+img{max-width:100%}
+
+/* ---------- deck shell ---------- */
+#viewport{position:relative;width:100%;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{width:1280px;height:720px;flex:0 0 auto;transform-origin:center center;position:relative}
+.s{position:absolute;inset:0;background:var(--cream);padding:44px 60px 40px;display:none;flex-direction:column;overflow:hidden}
+.s.on{display:flex}
+.s::after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--red) 0 62%,var(--gold) 62% 100%)}
+.pg{position:absolute;right:24px;bottom:16px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+
+#bar{position:fixed;left:50%;bottom:13px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;
+  background:rgba(28,22,16,.82);border:1px solid rgba(214,201,179,.25);border-radius:999px;padding:7px 14px;z-index:50;backdrop-filter:blur(6px)}
+#bar button{background:none;border:0;color:var(--cream2);font-family:var(--mono);font-size:14px;cursor:pointer;padding:3px 8px;border-radius:6px;line-height:1}
+#bar button:hover{background:rgba(250,246,238,.13)}
+#bar button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+#dots{display:flex;gap:5px}
+#dots i{width:7px;height:7px;border-radius:50%;background:rgba(250,246,238,.3);cursor:pointer;transition:background .15s,transform .15s}
+#dots i.on{background:var(--sun);transform:scale(1.3)}
+#cnt{font-family:var(--mono);font-size:12px;color:var(--tan);min-width:46px;text-align:center}
+#ver{font-family:var(--mono);font-size:10px;color:rgba(201,168,122,.55)}
+
+#grid{display:none;padding:32px;gap:20px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));max-width:1500px;margin:0 auto}
+body.overview #viewport{display:none}
+body.overview #grid{display:grid}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;cursor:pointer;border:1px solid rgba(214,201,179,.22);background:var(--cream)}
+.thumb:hover{border-color:var(--sun)}
+.thumb .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(28,22,16,.86);color:var(--cream2);font-size:12px;padding:6px 9px;display:flex;gap:8px}
+.thumb .cap b{font-family:var(--mono);color:var(--sun);font-weight:500}
+.thumb .inner{position:absolute;top:0;left:0;width:1280px;height:720px;transform-origin:top left;pointer-events:none}
+
+/* ---------- type ---------- */
+h1.t{font-size:38px;font-weight:600;margin:0;letter-spacing:-.01em;line-height:1.18;text-wrap:balance}
+.sub{font-size:17px;color:var(--mute);font-weight:300;margin-top:6px;line-height:1.45}
+.sub b{color:var(--ink);font-weight:500}
+.head{padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid var(--rule);flex:0 0 auto}
+.body{flex:1 1 auto;min-height:0;display:flex}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.02em;line-height:1}
+.lbl{font-size:13px;color:var(--mute);font-weight:400}
+.txt{font-size:15px;font-weight:300;color:var(--ink2);line-height:1.5}
+.txt b{color:var(--ink);font-weight:500}
+.note{font-size:13px;color:var(--mute);font-weight:300;line-height:1.5}
+.note b{color:var(--ink);font-weight:500}
+.red{color:var(--red)}
+.chip{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:3px;background:rgba(122,28,28,.09);color:var(--red);font-weight:500;white-space:nowrap;vertical-align:2px}
+.chip.g{background:var(--hi);color:var(--gold2)}
+
+/* ---------- motion ----------
+   Content is fully visible by default (thumbnails, print, failed script).
+   .play is added when a slide is shown; animations run from that moment. */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wipeUp{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes focusIn{from{opacity:0;filter:blur(10px);transform:scale(.96)}to{opacity:1;filter:none;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes dash{from{stroke-dasharray:0 2000;opacity:0}4%{opacity:1}to{stroke-dasharray:var(--L) 2000}}
+.s.play .a-rise{animation:rise .7s var(--ease) both;animation-delay:var(--d,0ms)}
+.s.play .a-slide{animation:slideIn .7s var(--ease) both;animation-delay:var(--d,0ms)}
+.s.play .a-fade{animation:fade .6s ease both;animation-delay:var(--d,0ms)}
+.s.play .a-growY{transform-origin:bottom;animation:growY .9s var(--ease) both;animation-delay:var(--d,0ms)}
+.s.play .a-growX{transform-origin:left;animation:growX .9s var(--ease) both;animation-delay:var(--d,0ms)}
+.s.play .a-drop{transform-origin:top;animation:growY .45s var(--ease) both;animation-delay:var(--d,0ms)}
+.s.play .a-wipe{animation:wipe .9s var(--ease) both;animation-delay:var(--d,0ms)}
+.s.play .a-wipeUp{animation:wipeUp .9s var(--ease) both;animation-delay:var(--d,0ms)}
+.s.play .a-focus{animation:focusIn .8s var(--ease) both;animation-delay:var(--d,0ms)}
+.s.play .a-pop{animation:pop .5s var(--ease) both;animation-delay:var(--d,0ms)}
+.s.play .a-dash{animation:dash 1s var(--ease) both;animation-delay:var(--d,0ms)}
+
+/* ---------- 1 · cover ---------- */
+.mark .ridge path{stroke-dasharray:var(--L) 2000}
+.s.play .mark .range{transform-box:view-box;transform-origin:256px 400px;animation:growY 1.3s var(--ease) both;animation-delay:200ms}
+.s.play .mark .ridge path{animation:dash 1.2s var(--ease) both;animation-delay:calc(1000ms + 2 * var(--d,0ms))}
+.s.play .mark .node{transform-box:fill-box;transform-origin:center;animation:pop .5s var(--ease) both;animation-delay:1900ms}
+.s.play .mark g:nth-of-type(3) .node:nth-child(2),.s.play .mark g:nth-of-type(4) .node:nth-child(2){animation-delay:2050ms}
+.s.play .mark g:nth-of-type(3) .node:nth-child(3),.s.play .mark g:nth-of-type(4) .node:nth-child(3){animation-delay:2200ms}
+.s.play .mark .sun{transform-box:fill-box;transform-origin:center;animation:focusIn 1.2s var(--ease) both;animation-delay:700ms}
+.stat{flex:1;padding-left:22px;border-left:1px solid var(--rule)}
+.stat:first-child{padding-left:0;border-left:0}
+
+
+/* ---------- photo slides (cover + vision) ---------- */
+.s.cover{background:#2A0B0B;color:var(--cream)}
+.s.cover .lbl{color:rgba(250,246,238,.72)}
+.s.cover .stat{border-left-color:rgba(250,246,238,.22)}
+.s .bg{position:absolute;inset:-2%;background:url(cover.jpg) 70% 55%/cover no-repeat}
+.s .shade{position:absolute;inset:0}
+.s.cover .shade{background:
+  linear-gradient(90deg,rgba(24,6,6,.93) 0%,rgba(38,9,9,.80) 36%,rgba(38,9,9,.30) 62%,rgba(38,9,9,0) 82%),
+  linear-gradient(0deg,rgba(20,5,5,.88) 0%,rgba(20,5,5,0) 32%)}
+.s.cover .content{position:relative;z-index:1;display:flex;flex-direction:column;height:100%}
+.s.cover .pg{color:rgba(250,246,238,.5)}
+.s.cover .flow{display:flex;align-items:center;gap:12px;margin-top:16px}
+.s.cover .step{display:inline-flex;align-items:baseline;gap:9px;padding:7px 16px 8px;border:1px solid rgba(242,196,106,.4);border-radius:999px;background:rgba(24,6,6,.35)}
+.s.cover .step i{width:9px;height:9px;border-radius:50%;align-self:center}
+.s.cover .step b{font-size:19px;font-weight:600;color:#FFF6E6;letter-spacing:.01em}
+.s.cover .step span{font-size:15px;font-weight:300;color:rgba(250,246,238,.82)}
+.s.vision .bg{filter:saturate(.75) brightness(.42)}
+.s.vision .shade{background:radial-gradient(120% 95% at 78% 50%,rgba(74,20,20,.35) 0%,rgba(42,11,11,.80) 55%,rgba(24,7,7,.94) 100%)}
+@keyframes kenburns{from{transform:scale(1.16) translate(1.5%,1%)}to{transform:scale(1)}}
+.s.play .bg{animation:kenburns 11s cubic-bezier(.2,.6,.2,1) both}
+
+/* logo build — slower so the room can follow it */
+.mark .spark path{fill:none;stroke:#FFF6DC;stroke-width:7;stroke-linecap:round;opacity:0}
+@keyframes spark{0%{stroke-dasharray:22 2000;stroke-dashoffset:22;opacity:0}12%{opacity:1}88%{opacity:1}100%{stroke-dasharray:22 2000;stroke-dashoffset:calc(-1px * var(--L));opacity:0}}
+.s.play .mark .spark path{animation:spark 1.8s linear infinite;animation-delay:calc(2800ms + var(--d,0ms))}
+
+
+/* ---------- MDES briefing deck components ---------- */
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--red);text-transform:uppercase;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;width:100%}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;width:100%}
+.card{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:18px;font-weight:600;color:var(--ink);line-height:1.3}
+.card p{margin:0;font-size:14.5px;font-weight:300;color:var(--ink2);line-height:1.5}
+.card p b{font-weight:500;color:var(--ink)}
+.card .k{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.04em}
+.card.red{border-top:4px solid var(--red)}
+.card.gold{border-top:4px solid var(--gold)}
+.card.blue{border-top:4px solid var(--blue)}
+.card.grn{border-top:4px solid #3F8F6F}
+.big{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.02em;line-height:1;color:var(--red)}
+.big small{font-family:var(--sans);font-size:.42em;font-weight:500;color:var(--ink2);letter-spacing:0;margin-left:4px}
+.kpi{padding:4px 0 4px 18px;border-left:3px solid var(--red)}
+.kpi .big{font-size:46px}
+.kpi .lbl{margin-top:8px;font-size:14.5px;line-height:1.4;color:var(--ink2)}
+.kpi.g{border-left-color:var(--gold)} .kpi.g .big{color:var(--gold2)}
+.kpi.b{border-left-color:var(--blue)} .kpi.b .big{color:var(--blue)}
+ul.bl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+ul.bl li{position:relative;padding-left:20px;font-size:16px;font-weight:300;line-height:1.45;color:var(--ink2)}
+ul.bl li::before{content:'';position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--red)}
+ul.bl li b{font-weight:500;color:var(--ink)}
+.src{font-size:12px;color:var(--mute);font-weight:300;margin-top:auto;padding-top:10px}
+
+/* horizontal bars */
+.hb{display:grid;grid-template-columns:250px 1fr 92px;align-items:center;gap:12px;padding:5px 0}
+.hb .l{font-size:14.5px;color:var(--ink2);line-height:1.25}
+.hb .l small{display:block;font-size:12px;color:var(--mute);font-weight:300}
+.hb .track{height:20px;background:var(--cream2);border-radius:3px;overflow:hidden}
+.hb .fill{height:100%;background:var(--red);border-radius:3px}
+.hb .fill.g{background:var(--gold)} .hb .fill.b{background:var(--blue)} .hb .fill.m{background:var(--red-m)}
+.hb .v{font-family:var(--mono);font-size:15px;font-weight:600;text-align:right;color:var(--ink)}
+
+/* year columns */
+.yrs{display:flex;align-items:flex-end;gap:26px;height:330px;padding:0 6px;border-bottom:1.5px solid var(--ink2)}
+.yr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.yr .tot{font-family:var(--mono);font-size:16px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+.yr .stk{width:78%;display:flex;flex-direction:column;border-radius:3px 3px 0 0;overflow:hidden}
+.yr .eq{background:var(--red)} .yr .op{background:var(--gold)}
+.yrl{display:flex;gap:26px;padding:8px 6px 0}
+.yrl div{flex:1;text-align:center;font-size:14px;color:var(--ink2)}
+.yrl div b{display:block;font-family:var(--mono);font-size:15px;color:var(--ink)}
+.legend{display:flex;gap:18px;font-size:13.5px;color:var(--ink2)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* tables */
+table.t{border-collapse:collapse;width:100%;font-size:14.5px}
+table.t th{font-weight:500;color:var(--mute);font-size:13px;text-align:right;padding:7px 10px;border-bottom:1.5px solid var(--ink2)}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{padding:7px 10px;border-bottom:1px solid var(--rule2);text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+table.t td:first-child{font-family:var(--sans);font-weight:400;color:var(--ink2)}
+table.t tr.hl td{background:var(--hi)}
+table.t td.last{font-weight:600;color:var(--red)}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:4px}
+.tl .q{padding:0 16px 0 0;position:relative}
+.tl .q::before{content:'';position:absolute;left:0;right:0;top:9px;height:3px;background:var(--rule)}
+.tl .q .dot{position:relative;width:21px;height:21px;border-radius:50%;background:var(--red);border:4px solid var(--cream)}
+.tl .q h3{margin:10px 0 2px;font-size:17px;font-weight:600}
+.tl .q .when{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.tl .q p{margin:6px 0 0;font-size:14px;font-weight:300;line-height:1.45;color:var(--ink2)}
+.tl .q .amt{margin-top:8px;font-family:var(--mono);font-size:13px;color:var(--red);font-weight:600}
+.phase{display:grid;grid-template-columns:2fr 2fr 1fr;gap:10px;margin-top:22px}
+.phase div{padding:12px 14px;border-radius:4px;font-size:14px;font-weight:300;line-height:1.45;color:var(--ink2)}
+.phase div b{display:block;font-size:16px;font-weight:600;color:#fff;margin-bottom:2px}
+.phase .p1{background:var(--red);color:#F6E3E3} .phase .p2{background:var(--red-m);color:#F8E9E6} .phase .p3{background:var(--gold2);color:#FBEFD9}
+
+/* risk rows */
+.rk{display:grid;grid-template-columns:54px 1fr 1.25fr;gap:16px;align-items:start;padding:11px 0;border-bottom:1px solid var(--rule2)}
+.rk .sc{font-family:var(--mono);font-size:20px;font-weight:600;color:#fff;background:var(--red);border-radius:4px;text-align:center;padding:6px 0}
+.rk .sc.m{background:var(--gold)}
+.rk .r{font-size:16px;font-weight:500;color:var(--ink);line-height:1.4}
+.rk .m2{font-size:14.5px;font-weight:300;color:var(--ink2);line-height:1.45}
+
+/* ask */
+.ask{display:flex;gap:20px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--rule)}
+.ask .n{font-family:var(--mono);font-size:40px;font-weight:600;color:var(--red);line-height:1;width:44px;flex:none}
+.ask h3{margin:0 0 4px;font-size:21px;font-weight:600}
+.ask p{margin:0;font-size:15.5px;font-weight:300;color:var(--ink2);line-height:1.5}
+
+/* ---------- brand strip (MFU crest + ARIC lockup) on content slides ---------- */
+.s .brand{position:absolute;top:16px;right:26px;display:flex;align-items:center;gap:12px;z-index:3}
+.s .brand img.mfu{height:46px;width:auto}
+.s .brand img.aric{height:30px;width:auto}
+.s .brand .sep{width:1px;height:30px;background:var(--rule)}
+.s .head{padding-right:190px}
+.s.play .brand{animation:fade .6s ease both}
+/* slide-to-slide transition */
+@keyframes enter{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.s.play{animation:enter .55s var(--ease) both}
+.s.cover.play,.s.vision.play{animation:fade .7s ease both}
+/* progress bar along the bottom rule */
+.s .prog{position:absolute;left:0;bottom:6px;height:3px;background:var(--sun);z-index:2;width:var(--p,0%)}
+.s.play .prog{animation:growX 1s var(--ease) both}
+.crest{height:82px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+
+/* closing slide (dark) */
+.s.vision{background:radial-gradient(120% 90% at 50% 45%,#4A1414 0%,#2A0B0B 55%,#1C0808 100%);color:var(--cream)}
+.s.vision .pg{color:rgba(250,246,238,.45)}
+
+/* projection-size type (ministry briefing) */
+.s .brand img.mfu{height:54px}.s .brand img.aric{height:38px}.s .brand .sep{height:36px}
+.s .head{padding-right:230px}
+.eyebrow{font-size:14px}
+.note{font-size:14.5px}
+.txt{font-size:17.5px}
+.card{padding:18px 20px;gap:8px}
+.card .k{font-size:13px}
+.card h3{font-size:21px}
+.card p{font-size:17px}
+.kpi .lbl{font-size:16.5px}
+ul.bl{gap:14px} ul.bl li{font-size:19px}
+table.t{font-size:17px} table.t th{font-size:14.5px;padding:9px 10px} table.t td{padding:9px 10px}
+.hb{grid-template-columns:290px 1fr 100px;padding:6px 0}
+.hb .l{font-size:16.5px} .hb .l small{font-size:13.5px} .hb .v{font-size:17.5px} .hb .track{height:24px}
+.tl .q h3{font-size:21px} .tl .q .when{font-size:13.5px} .tl .q p{font-size:16.5px} .tl .q .amt{font-size:15.5px}
+.phase{margin-top:30px} .phase div{font-size:16px;padding:14px 16px} .phase div b{font-size:18.5px}
+.rk{padding:15px 0;grid-template-columns:62px 1fr 1.25fr;gap:20px} .rk .r{font-size:19px} .rk .m2{font-size:16.5px} .rk .sc{font-size:23px;padding:8px 0}
+.ask{padding:26px 0;gap:26px} .ask .n{font-size:52px;width:54px} .ask h3{font-size:27px;margin-bottom:8px} .ask p{font-size:19px}
+.legend{font-size:15px} .yrl div{font-size:15px} .yrl div b{font-size:16.5px} .yr .tot{font-size:18px}
+
+#bar{transition:opacity .4s}
+body.idle #bar{opacity:0;pointer-events:none}
+body.idle{cursor:none}
+.grid4 .card p{font-size:17.5px}
+</style>
+</head>
+<body>
+
+<div id="viewport"><div id="stage">
+
+<!-- ═══════════ 1 · COVER ═══════════ -->
+<section class="s on cover" data-cap="ปก">
+  <div class="prog" style="--p:5.9%"></div>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="content">
+    <div class="a-fade" style="display:flex;justify-content:space-between;align-items:center;--d:0ms">
+      <div style="display:flex;align-items:center;gap:16px"><img class="crest" src="mfu_logo.png" alt="ตรามหาวิทยาลัยแม่ฟ้าหลวง">
+        <div><div style="font-size:19px;font-weight:500">มหาวิทยาลัยแม่ฟ้าหลวง</div><div class="lbl">Mae Fah Luang University · หน่วยงานผู้เสนอโครงการ</div></div></div>
+      <div style="text-align:right"><div style="font-size:16px;font-weight:500">สำนักวิชาเทคโนโลยีดิจิทัลประยุกต์</div><div class="lbl">หน่วยปฏิบัติงานหลัก</div></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:flex;align-items:flex-end;gap:30px">
+        <svg class="mark" viewBox="40 136 432 276" width="380" height="243" aria-hidden="true">
+        <defs><linearGradient id="rangeCover" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E63A55"/><stop offset="1" stop-color="#A3122C"/></linearGradient></defs>
+        <circle class="sun" cx="418" cy="180" r="30" fill="#E4B04A"/>
+        <g class="range"><path d="M56.0 400.0 L122.9 313.1 Q145.4 283.7 165.8 276.6 Q186.2 269.5 204.5 284.6 L207.5 287.2 Q225.8 302.3 242.8 299.5 Q259.8 296.7 275.6 276.1 L283.5 265.7 Q301.8 241.9 323.5 246.8 Q345.1 251.6 370.3 285.3 L456.0 400.0 L352.0 400.0 L220.0 400.0 L56.0 400.0 Z" fill="url(#rangeCover)"/><path d="M56.0 400.0 L122.9 313.1 Q145.4 283.7 165.8 276.6 L232.0 366.4 L56.0 400.0 Z" fill="#000000" fill-opacity="0.09"/><path d="M56.0 400.0 L232.0 366.4 L220.0 400.0 L56.0 400.0 Z" fill="#000000" fill-opacity="0.225"/><path d="M165.8 276.6 Q186.2 269.5 204.5 284.6 L207.5 287.2 Q225.8 302.3 242.8 299.5 L232.0 366.4 L165.8 276.6 Z" fill="#FFFFFF" fill-opacity="0.09"/><path d="M242.8 299.5 L300.0 297.8 L232.0 366.4 L242.8 299.5 Z" fill="#000000" fill-opacity="0.135"/><path d="M242.8 299.5 Q259.8 296.7 275.6 276.1 L283.5 265.7 Q301.8 241.9 323.5 246.8 L300.0 297.8 L242.8 299.5 Z" fill="#FFFFFF" fill-opacity="0.125"/><path d="M323.5 246.8 L352.0 346.8 L300.0 297.8 L323.5 246.8 Z" fill="#000000" fill-opacity="0.165"/><path d="M323.5 246.8 Q345.1 251.6 370.3 285.3 L456.0 400.0 L352.0 346.8 L323.5 246.8 Z" fill="#000000" fill-opacity="0.255"/><path d="M300.0 297.8 L352.0 346.8 L232.0 366.4 L300.0 297.8 Z" fill="#000000" fill-opacity="0.105"/><path d="M232.0 366.4 L352.0 346.8 L352.0 400.0 L232.0 366.4 Z" fill="#000000" fill-opacity="0.195"/><path d="M232.0 366.4 L352.0 400.0 L220.0 400.0 L232.0 366.4 Z" fill="#000000" fill-opacity="0.285"/><path d="M352.0 346.8 L456.0 400.0 L352.0 400.0 L352.0 346.8 Z" fill="#000000" fill-opacity="0.3"/></g>
+        <g class="ridge" stroke="#F3D48A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".9">
+          <path d="M242.8 299.5 Q259.8 296.7 275.6 276.1 L283.5 265.7 Q301.8 241.9 323.5 246.8" style="--L:101.3;--d:0ms"/>
+          <path d="M300.0 297.8 L323.5 246.8" style="--L:56.2;--d:60ms"/>
+          <path d="M323.5 246.8 L352.0 346.8" style="--L:104.0;--d:120ms"/>
+          <path d="M323.5 246.8 Q345.1 251.6 370.3 285.3 L456.0 400.0" style="--L:205.0;--d:180ms"/>
+          <path d="M56.0 400.0 L122.9 313.1 Q145.4 283.7 165.8 276.6" style="--L:166.8;--d:240ms"/>
+          <path d="M165.8 276.6 L232.0 366.4" style="--L:111.5;--d:300ms"/>
+          <path d="M165.8 276.6 Q186.2 269.5 204.5 284.6 L207.5 287.2 Q225.8 302.3 242.8 299.5" style="--L:84.0;--d:360ms"/>
+          <path d="M232.0 366.4 L300.0 297.8" style="--L:96.6;--d:420ms"/>
+          <path d="M242.8 299.5 L300.0 297.8" style="--L:57.2;--d:480ms"/>
+          <path d="M300.0 297.8 L352.0 346.8" style="--L:71.4;--d:540ms"/>
+          <path d="M232.0 366.4 L242.8 299.5" style="--L:67.7;--d:600ms"/>
+          <path d="M232.0 366.4 L352.0 346.8" style="--L:121.6;--d:660ms"/>
+          <path d="M352.0 346.8 L456.0 400.0" style="--L:116.8;--d:720ms"/>
+          <path d="M352.0 346.8 L352.0 400.0" style="--L:53.2;--d:780ms"/>
+          <path d="M56.0 400.0 L232.0 366.4" style="--L:179.2;--d:840ms"/>
+          <path d="M220.0 400.0 L232.0 366.4" style="--L:35.7;--d:900ms"/>
+          <path d="M232.0 366.4 L352.0 400.0" style="--L:124.6;--d:960ms"/>
+        </g>
+        <g class="spark">
+          <path d="M165.8 276.6 Q186.2 269.5 204.5 284.6 L207.5 287.2 Q225.8 302.3 242.8 299.5 Q259.8 296.7 275.6 276.1 L283.5 265.7 Q301.8 241.9 323.5 246.8" style="--L:185.3;--d:0ms"/>
+          <path d="M323.5 246.8 L300.0 297.8 L232.0 366.4" style="--L:152.8;--d:700ms"/>
+          <path d="M56.0 400.0 L232.0 366.4 L352.0 346.8" style="--L:300.8;--d:400ms"/>
+          <path d="M300.0 297.8 L352.0 346.8 L456.0 400.0" style="--L:188.3;--d:1100ms"/>
+          <path d="M165.8 276.6 L232.0 366.4 L220.0 400.0" style="--L:147.2;--d:1500ms"/>
+        </g>
+        <g fill="#E4B04A"><circle class="node" cx="300.0" cy="297.8" r="7.2"/><circle class="node" cx="232.0" cy="366.4" r="7.2"/><circle class="node" cx="352.0" cy="346.8" r="7.2"/></g>
+        <g fill="#FFFFFF" stroke="#E4B04A" stroke-width="5"><circle class="node" cx="165.8" cy="276.6" r="12"/><circle class="node" cx="242.8" cy="299.5" r="10"/><circle class="node" cx="323.5" cy="246.8" r="13"/></g>
+      </svg>
+        <div style="padding-bottom:20px">
+          <div class="a-rise" style="--d:500ms;font-family:var(--mono);font-size:58px;font-weight:600;letter-spacing:.02em;color:#FFF6E6;line-height:1">MFU-ARIC</div>
+          <div class="a-rise" style="--d:650ms;font-size:17px;color:rgba(250,246,238,.8);margin-top:8px">MFU AI &amp; Robotics Innovation Center</div>
+        </div>
+      </div>
+      <h1 class="a-rise" style="--d:800ms;font-size:36px;font-weight:600;line-height:1.3;margin:26px 0 0;color:#FFF6E6;max-width:900px">โครงการศูนย์นวัตกรรมด้านปัญญาประดิษฐ์และหุ่นยนต์<br>มหาวิทยาลัยแม่ฟ้าหลวง</h1>
+      <div class="a-rise" style="--d:950ms;font-size:18px;color:rgba(250,246,238,.82);margin-top:10px;font-weight:300">ข้อเสนอโครงการจัดหาระบบคอมพิวเตอร์ของรัฐที่มีมูลค่าเกินกว่า 200 ล้านบาทขึ้นไป · นำเสนอต่อปลัดกระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม</div>
+    </div>
+    <div class="a-rise" style="--d:1100ms;display:flex;gap:0">
+      <div class="stat"><div class="num" style="font-size:34px;color:#FFF0D2">599.15</div><div class="lbl" style="margin-top:6px">ล้านบาท วงเงินรวม 5 ปี</div></div>
+      <div class="stat"><div class="num" style="font-size:34px;color:#FFF0D2">250.00</div><div class="lbl" style="margin-top:6px">ล้านบาท ครุภัณฑ์ (ปีที่ 1 ปีเดียว)</div></div>
+      <div class="stat"><div class="num" style="font-size:34px;color:#FFF0D2">2571–2575</div><div class="lbl" style="margin-top:6px">ปีงบประมาณ (60 เดือน)</div></div>
+    </div>
+  </div>
+  <div class="pg">1</div>
+</section>
+
+<!-- ═══════════ 2 · EXEC SUMMARY ═══════════ -->
+<section class="s" data-cap="สรุปสำหรับผู้บริหาร">
+  <div class="brand" aria-hidden="true"><img class="mfu" src="mfu_logo.png" alt=""><span class="sep"></span><img class="aric" src="aric_logo_horizontal.svg" alt=""></div>
+  <div class="prog" style="--p:11.8%"></div>
+  <div class="head"><div class="eyebrow">สรุปสำหรับผู้บริหาร</div>
+    <h1 class="t">ศูนย์ AI และหุ่นยนต์ระดับภูมิภาคแห่งแรกของภาคเหนือ<br>ผลิตกำลังคน สร้างนวัตกรรม เชื่อมโยงลุ่มน้ำโขง</h1></div>
+  <div class="body" style="flex-direction:column;gap:26px">
+    <div class="grid4">
+      <div class="kpi a-rise" style="--d:100ms"><div class="big" data-count="500">500</div><div class="lbl">บัณฑิต AI/หุ่นยนต์ สะสม 5 ปี</div></div>
+      <div class="kpi a-rise" style="--d:200ms"><div class="big" data-count="880">880</div><div class="lbl">ผู้รับการอบรมต่อปี<br>(ภายใน 80 · ภายนอก 800)</div></div>
+      <div class="kpi g a-rise" style="--d:300ms"><div class="big" data-count="104">104</div><div class="lbl">GPU สำหรับวิจัยและอนุมาน<br>เปิดให้หน่วยงานในภูมิภาคใช้ร่วม</div></div>
+      <div class="kpi b a-rise" style="--d:400ms"><div class="big" data-count="20">20</div><div class="lbl">ทีมสตาร์ทอัพบ่มเพาะ และ<br>โครงการ PoC กับเอกชน 20 โครงการ</div></div>
+    </div>
+    <div class="grid3 a-rise" style="--d:550ms">
+      <div class="card red"><div class="k">สิ่งที่ขอ</div><h3>599,150,000 บาท ใน 5 ปี</h3><p>ครุภัณฑ์ <b>250 ล้านบาท</b> จัดหาในปีแรกปีเดียว ปีที่ 2–5 เป็น<b>ค่าดำเนินการเท่านั้น</b> ประมาณ 68–72 ล้านบาทต่อปี</p></div>
+      <div class="card gold"><div class="k">สิ่งที่ได้</div><h3>โครงสร้างพื้นฐาน + คน + ระบบนิเวศ</h3><p>คลัสเตอร์ GPU ห้องปฏิบัติการหุ่นยนต์ 5 ห้อง ทีมปฏิบัติการ 16 คน และโปรแกรมฝึกอบรม บ่มเพาะ และที่ปรึกษาอุตสาหกรรม</p></div>
+      <div class="card blue"><div class="k">ความพร้อม</div><h3>อาคาร หลักสูตร และผลงานจริง</h3><p>อาคาร S7 ปรับปรุงด้วยงบ 49.3 ล้านบาท (ปี 2570) · 8 หลักสูตร · ต้นแบบ AI การแพทย์ 3 ระบบผ่าน TRL 4</p></div>
+    </div>
+  </div>
+  <div class="pg">2</div>
+</section>
+
+<!-- ═══════════ 3 · PROBLEM ═══════════ -->
+<section class="s" data-cap="ความจำเป็น">
+  <div class="brand" aria-hidden="true"><img class="mfu" src="mfu_logo.png" alt=""><span class="sep"></span><img class="aric" src="aric_logo_horizontal.svg" alt=""></div>
+  <div class="prog" style="--p:17.6%"></div>
+  <div class="head"><div class="eyebrow">ข้อ 1 · หลักการและเหตุผล</div>
+    <h1 class="t">ประเทศขาดกำลังคนด้าน AI อย่างรุนแรง<br>และการผลิตบัณฑิตในปัจจุบันไม่ทันความต้องการ</h1></div>
+  <div class="body" style="gap:40px">
+    <div style="flex:1.1;display:flex;flex-direction:column;gap:22px">
+      <div class="grid2">
+        <div class="kpi a-rise" style="--d:100ms"><div class="big" style="font-size:54px">80,000<small>คน</small></div><div class="lbl">บุคลากร AI ที่ยังขาดแคลน</div></div>
+        <div class="kpi a-rise" style="--d:200ms"><div class="big" style="font-size:54px">295<small>คน/ปี</small></div><div class="lbl">ผู้จบหลักสูตร AI โดยตรง<br>(รวมสาขาใกล้เคียง 14,969 คน)</div></div>
+        <div class="kpi g a-rise" style="--d:300ms"><div class="big" style="font-size:54px">17.8<small>%</small></div><div class="lbl">องค์กรที่ใช้ AI จริง<br>(สำรวจ 580 หน่วยงาน ปี 2567)</div></div>
+        <div class="kpi b a-rise" style="--d:400ms"><div class="big" style="font-size:54px">30,000<small>คน</small></div><div class="lbl">เป้าหมายเพิ่มบุคลากร AI<br>ตามแผนปฏิบัติการด้าน AI แห่งชาติ</div></div>
+      </div>
+    </div>
+    <div class="a-rise" style="--d:500ms;flex:1;display:flex;flex-direction:column;border-left:1px solid var(--rule);padding-left:34px">
+      <div style="font-size:17px;font-weight:600;margin-bottom:14px">ภาครัฐเร่งลงทุนครุภัณฑ์การสอน AI ในมหาวิทยาลัยสังกัด อว.</div>
+      <div class="hb" style="grid-template-columns:60px 1fr 92px"><div class="l">2567</div><div class="track"><div class="fill a-growX" style="width:32%;--d:700ms"></div></div><div class="v">233 ล้าน</div></div>
+      <div class="hb" style="grid-template-columns:60px 1fr 92px"><div class="l">2568</div><div class="track"><div class="fill a-growX" style="width:58%;--d:850ms"></div></div><div class="v">420 ล้าน</div></div>
+      <div class="hb" style="grid-template-columns:60px 1fr 92px"><div class="l">2569</div><div class="track"><div class="fill a-growX" style="width:100%;--d:1000ms"></div></div><div class="v">728 ล้าน</div></div>
+      <div class="txt" style="margin-top:22px">แต่โครงสร้างพื้นฐาน AI ระดับวิจัยยัง<b>กระจุกตัวในกรุงเทพฯ</b> ภาคเหนือยังไม่มีหน่วยงานที่มีศักยภาพเทียบเคียง ผู้เรียนและผู้ประกอบการในภูมิภาคจึงเข้าถึงทรัพยากรได้ยาก</div>
+    </div>
+  </div>
+  <div class="pg">3</div>
+</section>
+
+<!-- ═══════════ 4 · POLICY FIT ═══════════ -->
+<section class="s" data-cap="ความสอดคล้องกับนโยบาย">
+  <div class="brand" aria-hidden="true"><img class="mfu" src="mfu_logo.png" alt=""><span class="sep"></span><img class="aric" src="aric_logo_horizontal.svg" alt=""></div>
+  <div class="prog" style="--p:23.5%"></div>
+  <div class="head"><div class="eyebrow">ข้อ 1 · ความสอดคล้องกับนโยบาย</div>
+    <h1 class="t">สอดคล้องกับนโยบายทุกระดับ ตั้งแต่ยุทธศาสตร์ชาติถึงนโยบายกระทรวง</h1></div>
+  <div class="body">
+    <div class="grid4" style="align-items:stretch">
+      <div class="card red a-rise" style="--d:100ms"><div class="k">ระดับชาติ</div><h3>ยุทธศาสตร์ชาติ 20 ปี</h3><p>ยุทธศาสตร์ที่ 2 การสร้างความสามารถในการแข่งขัน และยุทธศาสตร์ที่ 3 การพัฒนาและเสริมสร้างศักยภาพทรัพยากรมนุษย์</p><div class="big" style="font-size:44px;margin-top:auto">2 · 3<small>ยุทธศาสตร์</small></div></div>
+      <div class="card red a-rise" style="--d:200ms"><div class="k">แผนพัฒนาฯ</div><h3>ฉบับที่ 13 และ 14</h3><p>หมุดหมายที่ 6 ศูนย์กลางดิจิทัลและอิเล็กทรอนิกส์อัจฉริยะของอาเซียน · ระยะโครงการ <b>2571–2575 ตรงกับแผนฉบับที่ 14</b></p><div class="big" style="font-size:44px;margin-top:auto">14<small>ฉบับที่</small></div></div>
+      <div class="card gold a-rise" style="--d:300ms"><div class="k">รัฐบาล</div><h3>นโยบายที่แถลงต่อรัฐสภา</h3><p>AI หุ่นยนต์ การแพทย์และสุขภาพ และเศรษฐกิจผู้สูงวัย (Silver Economy)</p><div class="big" style="font-size:44px;margin-top:auto;color:var(--gold2)">4<small>ประเด็นตรง</small></div></div>
+      <div class="card blue a-rise" style="--d:400ms"><div class="k">กระทรวง อว.</div><h3>ตอบ 4 จาก 8 ยุทธศาสตร์</h3><p><b>AI for ALL</b> · Wellness Thailand · Innovation Ecosystem · World-Class University</p><div class="big" style="font-size:44px;margin-top:auto;color:var(--blue)">4/8<small>ยุทธศาสตร์</small></div></div>
+    </div>
+  </div>
+  <div class="a-rise" style="--d:600ms;display:flex;gap:16px;align-items:center;padding:14px 18px;background:rgba(122,28,28,.05);border-left:3px solid var(--red);border-radius:0 6px 6px 0">
+    <div style="font-size:16px;font-weight:300;color:var(--ink2);line-height:1.5"><b style="font-weight:600;color:var(--ink)">แผนปฏิบัติการด้าน AI แห่งชาติ</b> 5 ยุทธศาสตร์ 15 แผนงาน · <b style="font-weight:600;color:var(--ink)">แผนพัฒนาดิจิทัลเพื่อเศรษฐกิจและสังคม</b> · ศูนย์ฯ ทำหน้าที่เป็นโครงสร้างพื้นฐาน AI ของภูมิภาค</div>
+  </div>
+  <div class="pg">4</div>
+</section>
+
+<!-- ═══════════ 5 · WHY MFU ═══════════ -->
+<section class="s" data-cap="ทำไมต้องเป็นเชียงรายและ มฟล.">
+  <div class="brand" aria-hidden="true"><img class="mfu" src="mfu_logo.png" alt=""><span class="sep"></span><img class="aric" src="aric_logo_horizontal.svg" alt=""></div>
+  <div class="prog" style="--p:29.4%"></div>
+  <div class="head"><div class="eyebrow">ข้อ 1 และข้อ 14 · ตำแหน่งที่ตั้งและความพร้อม</div>
+    <h1 class="t">ทำไมต้องเป็นมหาวิทยาลัยแม่ฟ้าหลวง ที่เชียงราย</h1></div>
+  <div class="body" style="gap:22px">
+    <div class="card red a-rise" style="--d:100ms;flex:1"><div class="k">01 · ภูมิศาสตร์</div><h3>ประตูสู่ GMS และอาเซียนตอนบน</h3><p>เชื่อมสถาบันพันธมิตร CLMV/GMS ได้โดยตรง และกระจายโครงสร้างพื้นฐานดิจิทัลออกจากกรุงเทพฯ</p><div class="big" style="font-size:44px;margin-top:auto">GMS<small>6 ประเทศ</small></div></div>
+    <div class="card red a-rise" style="--d:200ms;flex:1"><div class="k">02 · การแพทย์</div><h3>มีโรงพยาบาลในมหาวิทยาลัย</h3><p>พัฒนา AI ทางการแพทย์ได้ครบวงจร ตั้งแต่โจทย์ ข้อมูล ทดสอบ จนถึงใช้งานจริง รองรับสังคมสูงวัย</p><div class="big" style="font-size:44px;margin-top:auto">TRL 4<small>3 ต้นแบบ</small></div></div>
+    <div class="card gold a-rise" style="--d:300ms;flex:1"><div class="k">03 · ฐานวิชาการ</div><h3>8 หลักสูตรด้านดิจิทัล</h3><p>อาจารย์ด้าน AI ดิจิทัล และหุ่นยนต์ 38 คน วุฒิปริญญาเอกทั้งหมด · บุคลากร ICT เดิม 48 คน รวมทีมใหม่เป็นราว <b>64 คน</b></p><div class="big" style="font-size:44px;margin-top:auto;color:var(--gold2)">64<small>คน ณ สิ้นปี 2571</small></div></div>
+    <div class="card blue a-rise" style="--d:400ms;flex:1"><div class="k">04 · สถานที่</div><h3>อาคาร S7 พื้นที่ 1,500 ตร.ม.</h3><p>ได้งบปรับปรุง <b>49.3 ล้านบาท</b> ปีงบประมาณ 2570 · ไฟฟ้ารองรับ 320 kW · เครือข่าย UniNet 10 Gbps</p><div class="big" style="font-size:44px;margin-top:auto;color:var(--blue)">49.3<small>ล้านบาท</small></div></div>
+  </div>
+  <div class="note a-fade" style="--d:700ms">ผลงานเครือข่าย: แข่งขัน JIWC2025 60 ทีมจาก 5 ประเทศ · อบรม AI for Thai ร่วมกับ NECTEC ต่อเนื่องเป็นปีที่ 3 · เสนอสภามหาวิทยาลัยจัดตั้งศูนย์แล้ว</div>
+  <div class="pg">5</div>
+</section>
+
+<!-- ═══════════ 6 · PROOF ═══════════ -->
+<section class="s" data-cap="ผลงานที่พิสูจน์แล้ว · MediHack">
+  <div class="brand" aria-hidden="true"><img class="mfu" src="mfu_logo.png" alt=""><span class="sep"></span><img class="aric" src="aric_logo_horizontal.svg" alt=""></div>
+  <div class="prog" style="--p:35.3%"></div>
+  <div class="head"><div class="eyebrow">ข้อ 1.9 · ผลงานนำร่อง</div>
+    <h1 class="t">พิสูจน์แล้วว่าทำได้: MediHack 2569 กับโรงพยาบาลของมหาวิทยาลัย</h1>
+    <div class="sub">นักศึกษา <b>15 คน 3 ทีม</b> พัฒนาต้นแบบ AI ทางการแพทย์ <b>3 ระบบในเวลา 4 เดือน</b> ด้วยงบประมาณ 394,000 บาท (มิ.ย.–ก.ย. 2569)</div></div>
+  <div class="body" style="flex-direction:column;gap:22px">
+    <div class="grid3">
+      <div class="card red a-rise" style="--d:100ms"><div class="k">ระบบที่ 1 · งานพยาบาล</div><h3>ช่วยร่างบันทึกส่งเวรพยาบาล</h3><div class="big" style="font-size:40px;margin-top:6px">218/218</div><p>ผ่านชุดทดสอบครบทุกกรณี</p></div>
+      <div class="card red a-rise" style="--d:250ms"><div class="k">ระบบที่ 2 · ผู้ป่วยนอก</div><h3>บูธคัดกรองผู้ป่วยด้วยเสียง</h3><div class="big" style="font-size:40px;margin-top:6px">94.7%</div><p>คัดแยกความเร่งด่วนถูกต้อง ไม่พบการคัดแยกต่ำกว่าความรุนแรงจริง</p></div>
+      <div class="card red a-rise" style="--d:400ms"><div class="k">ระบบที่ 3 · เวชระเบียน</div><h3>แนะนำรหัสทางการแพทย์</h3><div class="big" style="font-size:40px;margin-top:6px">191/192</div><p>ผ่านการทดสอบ รองรับผู้ใช้พร้อมกัน 50 คน</p></div>
+    </div>
+    <div class="grid3 a-rise" style="--d:600ms">
+      <div class="kpi g"><div class="big" style="font-size:32px">TRL 4</div><div class="lbl">ครบทั้ง 3 ระบบ</div></div>
+      <div class="kpi g"><div class="big" style="font-size:32px">3 ผลงาน</div><div class="lbl">ยื่นแจ้งลิขสิทธิ์แล้ว</div></div>
+      <div class="kpi g"><div class="big" style="font-size:32px">50,000<small>บาท/เดือน</small></div><div class="lbl">โรงพยาบาลร่วมลงทุนพัฒนาระบบแรกต่อ</div></div>
+    </div>
+  </div>
+  <div class="note a-fade" style="--d:800ms">ARIC จะขยายรูปแบบนี้จากโครงการนำร่องครั้งเดียว ให้เป็นกลไกที่ทำต่อเนื่องปีละหลายรอบ และครอบคลุมอุตสาหกรรมอื่นในภูมิภาค</div>
+  <div class="pg">6</div>
+</section>
+
+<!-- ═══════════ 7 · OBJECTIVES / 4 HUBS ═══════════ -->
+<section class="s" data-cap="วัตถุประสงค์และองค์ประกอบ">
+  <div class="brand" aria-hidden="true"><img class="mfu" src="mfu_logo.png" alt=""><span class="sep"></span><img class="aric" src="aric_logo_horizontal.svg" alt=""></div>
+  <div class="prog" style="--p:41.2%"></div>
+  <div class="head"><div class="eyebrow">ข้อ 2 และข้อ 3 · วัตถุประสงค์และเป้าหมาย</div>
+    <h1 class="t">ศูนย์เดียว 4 บทบาท</h1>
+    <div class="sub">วัตถุประสงค์ 5 ข้อ: จัดตั้งศูนย์ · ผลิตกำลังคนสมรรถนะสูงให้อุตสาหกรรม S-Curve · สร้างนวัตกรรมให้ภาคเหนือ · สร้างระบบนิเวศมหาวิทยาลัย–อุตสาหกรรม–รัฐ–ชุมชน · เป็นศูนย์กลางความร่วมมือกับ GMS</div></div>
+  <div class="body">
+    <div class="grid4" style="align-items:stretch">
+      <div class="card red a-rise" style="--d:100ms"><div class="k">Research Hub</div><h3>ศูนย์วิจัย</h3><p>บริการชั่วโมง GPU และห้องปฏิบัติการเฉพาะทาง 5 ห้อง สำหรับคณาจารย์ นักวิจัย และพันธมิตร</p><div class="big" style="font-size:28px;margin-top:auto">40 <small>ผลงาน Q1/Q2</small></div></div>
+      <div class="card gold a-rise" style="--d:200ms"><div class="k">Education Hub</div><h3>ศูนย์พัฒนากำลังคน</h3><p>หลักสูตรปริญญาตรีถึงบัณฑิตศึกษา และการอบรมพร้อมใบรับรองสำหรับบุคคลภายนอก</p><div class="big" style="font-size:28px;margin-top:auto;color:var(--gold2)">4,000 <small>คน อบรมสะสม</small></div></div>
+      <div class="card blue a-rise" style="--d:300ms"><div class="k">Innovation Hub</div><h3>ศูนย์บ่มเพาะและที่ปรึกษา</h3><p>บ่มเพาะสตาร์ทอัพ 12 เดือน และ PoC กับภาคอุตสาหกรรมและ SME ระยะ 4–12 สัปดาห์</p><div class="big" style="font-size:28px;margin-top:auto;color:var(--blue)">20 <small>PoC/Pilot</small></div></div>
+      <div class="card grn a-rise" style="--d:400ms"><div class="k">Collaboration Hub</div><h3>ศูนย์ความร่วมมือ GMS</h3><p>เครือข่ายสถาบันพันธมิตร CLMV/GMS และอุตสาหกรรม เพื่อยกระดับขีดความสามารถระดับนานาชาติ</p><div class="big" style="font-size:28px;margin-top:auto;color:#3F8F6F">7 <small>MOU CLMV/GMS</small></div></div>
+    </div>
+  </div>
+  <div class="pg">7</div>
+</section>
+
+<!-- ═══════════ 8 · SERVICES & USERS ═══════════ -->
+<section class="s" data-cap="บริการและผู้ใช้">
+  <div class="brand" aria-hidden="true"><img class="mfu" src="mfu_logo.png" alt=""><span class="sep"></span><img class="aric" src="aric_logo_horizontal.svg" alt=""></div>
+  <div class="prog" style="--p:47.1%"></div>
+  <div class="head"><div class="eyebrow">ข้อ 7.1 และข้อ 9 · สถาปัตยกรรมธุรกิจ</div>
+    <h1 class="t">5 สายบริการ สำหรับผู้ใช้ 5 กลุ่ม</h1></div>
+  <div class="body" style="gap:40px">
+    <div style="flex:1.15">
+      <div style="font-size:15px;font-weight:600;color:var(--mute);margin-bottom:10px">สายบริการ</div>
+      <ul class="bl a-rise" style="--d:100ms">
+        <li><b>วิจัย</b> · ชั่วโมงประมวลผล GPU และห้องปฏิบัติการ</li>
+        <li><b>การศึกษา</b> · ปริญญาตรีถึงบัณฑิตศึกษา</li>
+        <li><b>ฝึกอบรมและรับรอง</b> · หลักสูตรสำหรับบุคคลภายนอก 11 หลักสูตร</li>
+        <li><b>บ่มเพาะสตาร์ทอัพ</b> · โปรแกรม 12 เดือน พิตช์อารีน่าปีละ 3 ครั้ง</li>
+        <li><b>ที่ปรึกษาอุตสาหกรรม</b> · PoC ระยะ 4–12 สัปดาห์</li>
+      </ul>
+      <div style="font-size:15px;font-weight:600;color:var(--mute);margin:24px 0 10px">ผู้ใช้</div>
+      <div class="a-rise" style="--d:300ms;display:flex;flex-wrap:wrap;gap:8px">
+        <span class="chip" style="font-size:14px;padding:5px 12px">นักศึกษาและคณาจารย์</span>
+        <span class="chip" style="font-size:14px;padding:5px 12px">อุตสาหกรรมไทย (ยานยนต์ เกษตรแปรรูป ท่องเที่ยว อิเล็กทรอนิกส์)</span>
+        <span class="chip g" style="font-size:14px;padding:5px 12px">สถาบันพันธมิตร CLMV</span>
+        <span class="chip g" style="font-size:14px;padding:5px 12px">หน่วยงานภาครัฐ</span>
+        <span class="chip g" style="font-size:14px;padding:5px 12px">สตาร์ทอัพและภาคประชาสังคม</span>
+      </div>
+    </div>
+    <div class="a-rise" style="--d:450ms;flex:1;border-left:1px solid var(--rule);padding-left:34px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:17px;font-weight:600">สถานที่ติดตั้ง: อาคาร S7A ชั้น 1–4 (1,500 ตร.ม.)</div>
+      <div class="card"><div class="k">โซน 1</div><h3>พื้นที่ความร่วมมือและสตาร์ทอัพ</h3><p>พิตช์อารีน่า พื้นที่ทำงานร่วม ห้องประชุม</p></div>
+      <div class="card"><div class="k">โซน 2</div><h3>ห้องปฏิบัติการเฉพาะทาง 5 ห้อง</h3><p>รวมห้องเซิร์ฟเวอร์สำหรับคลัสเตอร์ GPU</p></div>
+      <div class="card"><div class="k">โซน 3</div><h3>สำนักงานและห้องอบรม 3 ห้อง</h3><p>ห้องละ 60 ที่นั่ง</p></div>
+    </div>
+  </div>
+  <div class="pg">8</div>
+</section>
+
+<!-- ═══════════ 9 · PROCUREMENT ═══════════ -->
+<section class="s" data-cap="รายการที่จัดหา">
+  <div class="brand" aria-hidden="true"><img class="mfu" src="mfu_logo.png" alt=""><span class="sep"></span><img class="aric" src="aric_logo_horizontal.svg" alt=""></div>
+  <div class="prog" style="--p:52.9%"></div>
+  <div class="head"><div class="eyebrow">ข้อ 8.1 · รายการที่จะจัดหา (ปีงบประมาณ 2571)</div>
+    <h1 class="t">ครุภัณฑ์ 46 รายการ วงเงิน 250 ล้านบาท จัดหาครั้งเดียวในปีแรก</h1>
+    <div class="sub">ฮาร์ดแวร์ 38 · ซอฟต์แวร์ 6 · Non-IT 2 รายการ · ทุกรายการมีคุณลักษณะเกินเกณฑ์ราคากลาง จึงสืบราคาจากท้องตลาด 3 ราย 3 ผลิตภัณฑ์</div></div>
+  <div class="body" style="gap:40px">
+    <div style="flex:1.45;display:flex;flex-direction:column;gap:4px">
+      <div class="hb"><div class="l">คลัสเตอร์ GPU และเครือข่ายความเร็วสูง<small>เครื่องวิจัย 12 · อนุมาน 2 · รวม 104 GPU</small></div><div class="track"><div class="fill a-growX" style="width:100%;--d:100ms"></div></div><div class="v">160.4</div></div>
+      <div class="hb"><div class="l">หุ่นยนต์<small>Cobot 4 · ฮิวแมนนอยด์ 12 · สี่ขา 10 · เคลื่อนที่ 14</small></div><div class="track"><div class="fill m a-growX" style="width:24.6%;--d:200ms"></div></div><div class="v">39.4</div></div>
+      <div class="hb"><div class="l">ซอฟต์แวร์ (สิทธิใช้ 3 ปี)<small>แพลตฟอร์ม HPC/AI · ความมั่นคงปลอดภัย · MLOps</small></div><div class="track"><div class="fill b a-growX" style="width:16.1%;--d:300ms"></div></div><div class="v">25.9</div></div>
+      <div class="hb"><div class="l">อุปกรณ์สนับสนุน<small>เวิร์กสเตชัน · จัดเก็บข้อมูล · เซ็นเซอร์/VR · UPS/แร็ก</small></div><div class="track"><div class="fill g a-growX" style="width:8.5%;--d:400ms"></div></div><div class="v">13.6</div></div>
+      <div class="hb"><div class="l">ครุภัณฑ์ Non-IT<small>ระบบปรับอากาศแม่นยำ 7 · PDU 9</small></div><div class="track"><div class="fill g a-growX" style="width:3.4%;--d:500ms"></div></div><div class="v">5.5</div></div>
+      <div class="hb"><div class="l">เครือข่ายและความมั่นคงปลอดภัย<small>สวิตช์แกนหลัก · Wi-Fi · NGFW · SOC</small></div><div class="track"><div class="fill b a-growX" style="width:3.2%;--d:600ms"></div></div><div class="v">5.2</div></div>
+      <div class="hb" style="border-top:1.5px solid var(--ink2);margin-top:6px;padding-top:10px"><div class="l" style="font-weight:600;color:var(--ink)">รวม (ล้านบาท)</div><div></div><div class="v" style="color:var(--red)">250.0</div></div>
+    </div>
+    <div class="a-rise" style="--d:700ms;flex:1;border-left:1px solid var(--rule);padding-left:30px;display:flex;flex-direction:column;gap:16px">
+      <div class="kpi"><div class="big" style="font-size:38px">87.4<small>%</small></div><div class="lbl">ฮาร์ดแวร์ IT 218.60 ล้านบาท</div></div>
+      <div class="kpi b"><div class="big" style="font-size:38px">10.4<small>%</small></div><div class="lbl">ซอฟต์แวร์ 25.88 ล้านบาท</div></div>
+      <div class="kpi g"><div class="big" style="font-size:38px">2.2<small>%</small></div><div class="lbl">Non-IT 5.51 ล้านบาท</div></div>
+      <div class="note">ระบุคุณลักษณะแบบไม่อ้างอิงยี่ห้อ ตามมาตรา 9 พ.ร.บ.การจัดซื้อจัดจ้างฯ พ.ศ. 2560 · ปีที่ 2–5 ไม่มีการจัดหาครุภัณฑ์เพิ่ม</div>
+    </div>
+  </div>
+  <div class="pg">9</div>
+</section>
+
+<!-- ═══════════ 10 · PEOPLE & TRAINING ═══════════ -->
+<section class="s" data-cap="บุคลากรและการฝึกอบรม">
+  <div class="brand" aria-hidden="true"><img class="mfu" src="mfu_logo.png" alt=""><span class="sep"></span><img class="aric" src="aric_logo_horizontal.svg" alt=""></div>
+  <div class="prog" style="--p:58.8%"></div>
+  <div class="head"><div class="eyebrow">ข้อ 8.2 และข้อ 10 · บุคลากรและการฝึกอบรม</div>
+    <h1 class="t">ทีมปฏิบัติการขั้นต่ำ 16 คน และการฝึกอบรม 880 คนต่อปี</h1></div>
+  <div class="body" style="gap:40px">
+    <div style="flex:1">
+      <table class="t a-rise" style="--d:100ms">
+        <tr><th>ตำแหน่ง (9 ตำแหน่ง)</th><th>คน</th></tr>
+        <tr><td>วิศวกร AI/HPC</td><td>4</td></tr>
+        <tr><td>วิศวกรหุ่นยนต์</td><td>4</td></tr>
+        <tr><td>ช่างเทคนิคห้องปฏิบัติการ</td><td>2</td></tr>
+        <tr><td>นักวิจัยอาวุโสด้าน AI · ผู้จัดการโครงการ · ผู้ประสานงานฝึกอบรม</td><td>3</td></tr>
+        <tr><td>นักวิเคราะห์ความมั่นคงปลอดภัย · ผู้ดูแลคลัสเตอร์ · เจ้าหน้าที่บริหารทั่วไป</td><td>3</td></tr>
+        <tr class="hl"><td><b>รวม</b></td><td class="last">16</td></tr>
+      </table>
+      <div class="note" style="margin-top:12px">ค่าบุคลากรเป็นค่าตอบแทนบุคคลเท่านั้น: 16.91 ล้านบาท (ปีที่ 1) · 20.61 (ปีที่ 2–3) · 21.74 (ปีที่ 4–5) · นักวิจัยรับเชิญ 2 คน ปีละ 3 เดือน</div>
+    </div>
+    <div class="a-rise" style="--d:350ms;flex:1;border-left:1px solid var(--rule);padding-left:34px;display:flex;flex-direction:column;gap:18px">
+      <div class="grid2" style="gap:18px">
+        <div class="kpi"><div class="big" style="font-size:40px">15<small>ล้านบาท/ปี</small></div><div class="lbl">งบฝึกอบรม รวม 5 ปี 75 ล้านบาท</div></div>
+        <div class="kpi g"><div class="big" style="font-size:40px">2,950<small>คน-วัน</small></div><div class="lbl">ต่อปี</div></div>
+      </div>
+      <ul class="bl">
+        <li><b>ทีมศูนย์ 80 คน</b> · 8 หลักสูตร 34 วัน</li>
+        <li><b>บุคคลภายนอก 800 คน</b> · 11 หลักสูตร 38 รุ่น</li>
+        <li><b>รับรองวิทยากร</b> (Train-the-Trainer) 3 ล้านบาทต่อปี เพื่อให้ศูนย์สอนเองได้</li>
+      </ul>
+      <div class="card gold"><p>ต้นทุนเฉลี่ย <b>ราว 13,875 บาทต่อคน</b> เทียบกับหลักสูตรในตลาด 50,000–80,000 บาทต่อคน</p></div>
+    </div>
+  </div>
+  <div class="pg">10</div>
+</section>
+
+<!-- ═══════════ 11 · BUDGET ═══════════ -->
+<section class="s" data-cap="งบประมาณ 5 ปี">
+  <div class="brand" aria-hidden="true"><img class="mfu" src="mfu_logo.png" alt=""><span class="sep"></span><img class="aric" src="aric_logo_horizontal.svg" alt=""></div>
+  <div class="prog" style="--p:64.7%"></div>
+  <div class="head"><div class="eyebrow">ข้อ 3 และข้อ 4 · วงเงินและสัดส่วนงบประมาณ</div>
+    <h1 class="t">วงเงินรวม 599.15 ล้านบาท: ลงทุนครั้งเดียวในปีแรก แล้วเป็นค่าดำเนินการคงที่</h1></div>
+  <div class="body" style="gap:44px">
+    <div style="flex:1.2;display:flex;flex-direction:column">
+      <div class="legend" style="margin-bottom:10px"><span><i style="background:var(--red)"></i>ครุภัณฑ์</span><span><i style="background:var(--gold)"></i>ค่าดำเนินการ</span><span style="margin-left:auto;color:var(--mute)">ล้านบาท</span></div>
+      <div class="yrs">
+        <div class="yr"><div class="tot">317.49</div><div class="stk a-growY" style="--d:100ms"><div class="op" style="height:64px"></div><div class="eq" style="height:236px"></div></div></div>
+        <div class="yr"><div class="tot">68.36</div><div class="stk a-growY" style="--d:250ms"><div class="op" style="height:65px"></div></div></div>
+        <div class="yr"><div class="tot">69.36</div><div class="stk a-growY" style="--d:350ms"><div class="op" style="height:66px"></div></div></div>
+        <div class="yr"><div class="tot">71.87</div><div class="stk a-growY" style="--d:450ms"><div class="op" style="height:68px"></div></div></div>
+        <div class="yr"><div class="tot">72.07</div><div class="stk a-growY" style="--d:550ms"><div class="op" style="height:68px"></div></div></div>
+      </div>
+      <div class="yrl"><div><b>2571</b>ปีที่ 1</div><div><b>2572</b>ปีที่ 2</div><div><b>2573</b>ปีที่ 3</div><div><b>2574</b>ปีที่ 4</div><div><b>2575</b>ปีที่ 5</div></div>
+      <div class="note" style="margin-top:12px">ปีที่ 1 = ครุภัณฑ์ 250.00 + ค่าดำเนินการ 67.49 · เป็นงบผูกพันข้ามปี ตามมาตรา 26 พ.ร.บ.วินัยการเงินการคลังของรัฐ พ.ศ. 2561</div>
+    </div>
+    <div class="a-rise" style="--d:600ms;flex:1">
+      <table class="t">
+        <tr><th>หมวด (รวม 5 ปี)</th><th>ล้านบาท</th><th>ร้อยละ</th></tr>
+        <tr><td>ค่าฮาร์ดแวร์</td><td>218.60</td><td>36.49</td></tr>
+        <tr><td>ค่าซอฟต์แวร์</td><td>25.88</td><td>4.32</td></tr>
+        <tr><td>ค่าครุภัณฑ์ Non-IT</td><td>5.51</td><td>0.92</td></tr>
+        <tr><td>ค่าบุคลากร</td><td>101.61</td><td>16.96</td></tr>
+        <tr><td>ค่าฝึกอบรม</td><td>75.00</td><td>12.52</td></tr>
+        <tr><td>ค่าเช่าคลาวด์</td><td>18.00</td><td>3.00</td></tr>
+        <tr><td>ค่าเช่าลิขสิทธิ์</td><td>29.00</td><td>4.84</td></tr>
+        <tr><td>ค่าใช้จ่ายอื่น (รวมบำรุงรักษา)</td><td>125.54</td><td>20.95</td></tr>
+        <tr class="hl"><td><b>รวม</b></td><td class="last">599.15</td><td class="last">100.00</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="pg">11</div>
+</section>
+
+<!-- ═══════════ 12 · TIMELINE ═══════════ -->
+<section class="s" data-cap="แผนการดำเนินงาน">
+  <div class="brand" aria-hidden="true"><img class="mfu" src="mfu_logo.png" alt=""><span class="sep"></span><img class="aric" src="aric_logo_horizontal.svg" alt=""></div>
+  <div class="prog" style="--p:70.6%"></div>
+  <div class="head"><div class="eyebrow">ข้อ 11 · ระยะเวลาดำเนินงาน</div>
+    <h1 class="t">ติดตั้งครบและเปิดศูนย์ภายในปีงบประมาณแรก</h1>
+    <div class="sub">เตรียมการ เม.ย.–ก.ย. 2570 (TOR สืบราคา และขอมติสภามหาวิทยาลัยและคณะรัฐมนตรี) ใช้งบปกติของมหาวิทยาลัย ไม่รวมในวงเงินโครงการ</div></div>
+  <div class="body" style="flex-direction:column">
+    <div class="tl">
+      <div class="q a-rise" style="--d:100ms"><div class="dot"></div><h3>ไตรมาส 1</h3><div class="when">ต.ค.–ธ.ค. 2570</div><p>ลงนามสัญญา · เงินล่วงหน้าไม่เกินร้อยละ 15 · รับทีมบริหาร 2 คน</p><div class="amt">70.50 ล้านบาท</div></div>
+      <div class="q a-rise" style="--d:250ms"><div class="dot"></div><h3>ไตรมาส 2</h3><div class="when">ม.ค.–มี.ค. 2571</div><p>ติดตั้งเครือข่าย SOC ระบบจัดเก็บ · ห้องเซิร์ฟเวอร์พร้อม · รับทีมเทคนิค 7 คน</p><div class="amt">73.53 ล้านบาท</div></div>
+      <div class="q a-rise" style="--d:400ms"><div class="dot"></div><h3>ไตรมาส 3</h3><div class="when">เม.ย.–มิ.ย. 2571</div><p>คลัสเตอร์ GPU ให้บริการ · ตรวจรับห้องปฏิบัติการ 5 ห้อง · อบรมรุ่นแรก</p><div class="amt">112.80 ล้านบาท</div></div>
+      <div class="q a-rise" style="--d:550ms"><div class="dot" style="background:var(--gold)"></div><h3>ไตรมาส 4</h3><div class="when">ก.ค.–ก.ย. 2571</div><p>เปิดศูนย์อย่างเป็นทางการ · Demo Day · MOU CLMV/GMS อย่างน้อย 3 ฉบับ · รายงานตัวชี้วัดปีที่ 1</p><div class="amt">60.66 ล้านบาท</div></div>
+    </div>
+    <div class="phase a-rise" style="--d:750ms">
+      <div class="p1"><b>ระยะก่อตั้ง · 2571–2572</b>ติดตั้ง เปิดบริการ อบรมทีมและผู้รับการอบรมภายนอก</div>
+      <div class="p2"><b>ระยะขยายผล · 2573–2574</b>ปริญญาโท AI Engineering 30 คน/ปี · หน่วยที่ปรึกษา SME · เครือข่าย GMS 3 ประเทศ · ทบทวนกลางโครงการ</div>
+      <div class="p3"><b>ระยะยั่งยืน · 2575</b>รายได้ ≥ 8 ล้านบาท/ปี · เครือข่าย GMS 5 ประเทศ</div>
+    </div>
+  </div>
+  <div class="note">หลังปีที่ 5 ดำเนินงานต่อด้วยงบปกติของมหาวิทยาลัยร่วมกับรายได้จากการให้บริการ</div>
+  <div class="pg">12</div>
+</section>
+
+<!-- ═══════════ 13 · OUTPUTS & KPIs ═══════════ -->
+<section class="s" data-cap="ผลผลิตและตัวชี้วัด">
+  <div class="brand" aria-hidden="true"><img class="mfu" src="mfu_logo.png" alt=""><span class="sep"></span><img class="aric" src="aric_logo_horizontal.svg" alt=""></div>
+  <div class="prog" style="--p:76.5%"></div>
+  <div class="head"><div class="eyebrow">ข้อ 12 และข้อ 13 · ผลผลิตและตัวชี้วัด</div>
+    <h1 class="t">ตัวชี้วัดที่วัดได้ทุกปี</h1></div>
+  <div class="body" style="gap:36px">
+    <div style="flex:1.5">
+      <table class="t a-rise" style="--d:100ms">
+        <tr><th>ตัวชี้วัด</th><th>2571</th><th>2572</th><th>2573</th><th>2574</th><th>2575</th></tr>
+        <tr><td>บัณฑิต AI/หุ่นยนต์ (คน สะสม)</td><td>100</td><td>200</td><td>300</td><td>400</td><td class="last">500</td></tr>
+        <tr><td>ผู้รับการอบรม (คน/ปี)</td><td>880</td><td>880</td><td>880</td><td>880</td><td class="last">880</td></tr>
+        <tr><td>ยกระดับทักษะแรงงานอุตสาหกรรมและ SME (คน/ปี)</td><td>260</td><td>260</td><td>260</td><td>260</td><td class="last">260</td></tr>
+        <tr><td>ผลงานตีพิมพ์ Q1/Q2 (สะสม)</td><td>3</td><td>10</td><td>20</td><td>30</td><td class="last">40</td></tr>
+        <tr><td>PoC/Pilot กับเอกชนและ SME (สะสม)</td><td>4</td><td>8</td><td>12</td><td>16</td><td class="last">20</td></tr>
+        <tr><td>ทีมสตาร์ทอัพบ่มเพาะ (สะสม)</td><td>2</td><td>6</td><td>11</td><td>16</td><td class="last">20</td></tr>
+        <tr><td>MOU สถาบันพันธมิตร CLMV/GMS (สะสม)</td><td>3</td><td>4</td><td>5</td><td>6</td><td class="last">7</td></tr>
+        <tr><td>รายได้บริการและอบรม (ล้านบาท/ปี)</td><td>≥2</td><td>≥2</td><td>≥8</td><td>≥8</td><td class="last">≥8</td></tr>
+      </table>
+    </div>
+    <div class="a-rise" style="--d:350ms;flex:1;border-left:1px solid var(--rule);padding-left:30px;display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:16px;font-weight:600">ตัวชี้วัดด้าน IT (40 ตัว) ตัวอย่าง</div>
+      <div class="hb" style="grid-template-columns:1fr 110px"><div class="l">GPU พร้อมใช้งาน</div><div class="v">≥ 99.5%</div></div>
+      <div class="hb" style="grid-template-columns:1fr 110px"><div class="l">อัตราการใช้ GPU</div><div class="v">≥ 75%</div></div>
+      <div class="hb" style="grid-template-columns:1fr 110px"><div class="l">ชั่วโมงให้บริการ GPU</div><div class="v">18,000/ด.</div></div>
+      <div class="hb" style="grid-template-columns:1fr 110px"><div class="l">ต้นทุนต่อชั่วโมง GPU</div><div class="v">≤ 120 บาท</div></div>
+      <div class="hb" style="grid-template-columns:1fr 110px"><div class="l">ตรวจจับภัยคุกคามระดับสูง</div><div class="v">≤ 15 นาที</div></div>
+      <div class="hb" style="grid-template-columns:1fr 110px"><div class="l">อัตราการใช้ครุภัณฑ์</div><div class="v">≥ 80%</div></div>
+      <div class="note">ค่าเป้าหมายในระยะคงที่ (ปีที่ 2 เป็นต้นไป)</div>
+    </div>
+  </div>
+  <div class="pg">13</div>
+</section>
+
+<!-- ═══════════ 14 · RISKS ═══════════ -->
+<section class="s" data-cap="ความเสี่ยงและแนวทางแก้ไข">
+  <div class="brand" aria-hidden="true"><img class="mfu" src="mfu_logo.png" alt=""><span class="sep"></span><img class="aric" src="aric_logo_horizontal.svg" alt=""></div>
+  <div class="prog" style="--p:82.4%"></div>
+  <div class="head"><div class="eyebrow">ข้อ 15 · ประเด็นความเสี่ยง (12 ประเด็น คะแนน โอกาส × ผลกระทบ)</div>
+    <h1 class="t">ความเสี่ยงสำคัญและแนวทางรองรับ</h1></div>
+  <div class="body" style="flex-direction:column">
+    <div class="rk a-rise" style="--d:100ms"><div class="sc">16</div><div class="r">จัดซื้อ ส่งมอบ และตรวจรับให้ทันในปีงบประมาณเดียว (ส่งมอบนาน 4–6 เดือน)</div><div class="m2">ติดตั้งแบ่ง 3 ไตรมาส · เงินล่วงหน้าร้อยละ 15 พร้อมหนังสือค้ำประกันธนาคาร · ผู้ขายสำรอง · กันเงินไว้เบิกเหลื่อมปี</div></div>
+    <div class="rk a-rise" style="--d:200ms"><div class="sc">16</div><div class="r">สรรหาบุคลากร 16 อัตราไม่ทันใน 12 เดือนแรก</div><div class="m2">ทยอยรับตามความพร้อมของระบบ · เครือข่ายสมาคมและสถาบันผู้ผลิต · นักวิจัยรับเชิญเสริมช่วงแรก</div></div>
+    <div class="rk a-rise" style="--d:300ms"><div class="sc">16</div><div class="r">ราคาและอัตราแลกเปลี่ยนผันผวน หรืองบประมาณถูกปรับลด</div><div class="m2">สืบราคา 3 ราย 3 ผลิตภัณฑ์ · กำหนดคุณลักษณะแบบ "หรือเทียบเท่า" · จัดลำดับความสำคัญของรายการ</div></div>
+    <div class="rk a-rise" style="--d:400ms"><div class="sc">15</div><div class="r">ความมั่นคงปลอดภัยไซเบอร์และการรั่วไหลของข้อมูล</div><div class="m2">ป้องกันหลายชั้น (NGFW · SIEM · EDR · NAC) · ศูนย์ SOC · ปฏิบัติตาม PDPA · แจ้งเหตุ สกมช. ภายใน 72 ชั่วโมง</div></div>
+    <div class="rk a-rise" style="--d:500ms"><div class="sc m">12</div><div class="r">ความยั่งยืนหลังสิ้นสุดโครงการ</div><div class="m2">เป้าใช้ครุภัณฑ์ ≥ 80% · รายได้บริการ ≥ 8 ล้านบาท/ปี · แผนความยั่งยืนเสนอสภามหาวิทยาลัย</div></div>
+  </div>
+  <div class="pg">14</div>
+</section>
+
+<!-- ═══════════ 15 · BENEFITS ═══════════ -->
+<section class="s" data-cap="ประโยชน์ที่จะได้รับ">
+  <div class="brand" aria-hidden="true"><img class="mfu" src="mfu_logo.png" alt=""><span class="sep"></span><img class="aric" src="aric_logo_horizontal.svg" alt=""></div>
+  <div class="prog" style="--p:88.2%"></div>
+  <div class="head"><div class="eyebrow">ข้อ 17 · ประโยชน์ที่จะได้รับ</div>
+    <h1 class="t">ประโยชน์ต่อประเทศ ภูมิภาค และระบบอุดมศึกษา</h1></div>
+  <div class="body">
+    <div class="grid3" style="grid-template-rows:1fr 1fr">
+      <div class="card red a-rise" style="--d:100ms"><div class="k">ประเทศ</div><h3>ขีดความสามารถ AI ของไทยเอง</h3><p>ลดการพึ่งพาเทคโนโลยี AI และหุ่นยนต์จากต่างประเทศ · ศักยภาพประมวลผล AI ในภาคเหนือ</p></div>
+      <div class="card red a-rise" style="--d:200ms"><div class="k">ภูมิภาค</div><h3>ศูนย์ AI แห่งแรกของภาคเหนือ</h3><p>จ้างงานและดึงดูดการลงทุนในเชียงราย · เครือข่าย CLMV/GMS 7 MOU</p></div>
+      <div class="card gold a-rise" style="--d:300ms"><div class="k">อุตสาหกรรมและ SME</div><h3>เข้าถึงเทคโนโลยีได้จริง</h3><p>PoC/Pilot 20 โครงการ · บริการห้องปฏิบัติการ (Lab-as-a-Service) · ถ่ายทอดเทคโนโลยี</p></div>
+      <div class="card gold a-rise" style="--d:400ms"><div class="k">กำลังคน</div><h3>บัณฑิต 500 · ผู้รับอบรม 4,000</h3><p>ใบรับรองจากสถาบันผู้ผลิต ด้านไซเบอร์ และช่างหุ่นยนต์ รวมกว่า 1,200 ใบ</p></div>
+      <div class="card blue a-rise" style="--d:500ms"><div class="k">ระบบอุดมศึกษา</div><h3>โครงสร้างพื้นฐานวิจัยที่ใช้ร่วมกัน</h3><p>GPU ระดับวิจัย 96 ตัว เปิดให้มหาวิทยาลัยและหน่วยงานในภูมิภาคใช้ · ผลงาน Q1/Q2 40 เรื่อง</p></div>
+      <div class="card blue a-rise" style="--d:600ms"><div class="k">สังคม</div><h3>นวัตกรรมเพื่อสุขภาพและสังคมสูงวัย</h3><p>ต่อยอดต้นแบบ AI การแพทย์ร่วมกับโรงพยาบาลของมหาวิทยาลัย · สตาร์ทอัพเทคโนโลยีเชิงลึก 20 ทีม</p></div>
+    </div>
+  </div>
+  <div class="pg">15</div>
+</section>
+
+<!-- ═══════════ 16 · THE ASK ═══════════ -->
+<section class="s" data-cap="ขอรับการสนับสนุน">
+  <div class="brand" aria-hidden="true"><img class="mfu" src="mfu_logo.png" alt=""><span class="sep"></span><img class="aric" src="aric_logo_horizontal.svg" alt=""></div>
+  <div class="prog" style="--p:94.1%"></div>
+  <div class="head"><div class="eyebrow">ขอรับการสนับสนุน</div>
+    <h1 class="t">ขอความกรุณาท่านปลัดกระทรวงพิจารณาสนับสนุน</h1></div>
+  <div class="body" style="flex-direction:column">
+    <div class="ask a-rise" style="--d:100ms"><div class="n">1</div><div><h3>ให้ความเห็นชอบในหลักการ</h3><p>สนับสนุนโครงการเพื่อเสนอขอตั้งงบประมาณ ปีงบประมาณ 2571 และเข้าสู่การพิจารณาของคณะกรรมการบริหารและจัดหาระบบคอมพิวเตอร์ของกระทรวง</p></div></div>
+    <div class="ask a-rise" style="--d:250ms"><div class="n">2</div><div><h3>สนับสนุนการขออนุมัติงบผูกพันข้ามปี 2571–2575</h3><p>วงเงิน 599,150,000 บาท ตามมาตรา 26 พ.ร.บ.วินัยการเงินการคลังของรัฐ พ.ศ. 2561</p></div></div>
+    <div class="ask a-rise" style="--d:400ms;border-bottom:0"><div class="n">3</div><div><h3>เชื่อมโยงกับเครือข่ายหน่วยงานในสังกัดกระทรวง</h3><p>ให้ศูนย์ฯ เป็นส่วนหนึ่งของโครงสร้างพื้นฐาน AI และการพัฒนากำลังคนตามยุทธศาสตร์ AI for ALL ของกระทรวง</p></div></div>
+  </div>
+  <div class="pg">16</div>
+</section>
+
+<!-- ═══════════ 17 · THANK YOU ═══════════ -->
+<section class="s vision" data-cap="ขอบคุณ · ถาม–ตอบ">
+  <div class="prog" style="--p:100.0%"></div>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px">
+    <div class="a-focus" style="--d:0ms;display:flex;align-items:center;gap:34px">
+      <img src="mfu_logo.png" alt="ตรามหาวิทยาลัยแม่ฟ้าหลวง" style="height:150px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.4))">
+      <span style="width:1px;height:110px;background:rgba(250,246,238,.25)"></span>
+      <div style="display:flex;align-items:center;gap:14px"><img src="aric_logo_mark.svg" alt="ตราศูนย์ ARIC" style="height:110px">
+        <div style="text-align:left"><div style="font-family:var(--mono);font-size:40px;font-weight:600;color:#FFF0D2;line-height:1">MFU-ARIC</div><div style="font-size:14px;color:rgba(250,246,238,.7);margin-top:6px">AI &amp; Robotics Innovation Center</div></div></div>
+    </div>
+    <div class="a-rise" style="--d:300ms;font-size:46px;font-weight:600;color:#FFF0D2">ขอบคุณ</div>
+    <div class="a-rise" style="--d:450ms;font-size:20px;font-weight:300;color:rgba(250,246,238,.8)">ถาม–ตอบ</div>
+    <div class="a-rise" style="--d:600ms;font-size:15px;color:rgba(250,246,238,.6);margin-top:20px">ศูนย์นวัตกรรมด้านปัญญาประดิษฐ์และหุ่นยนต์ มหาวิทยาลัยแม่ฟ้าหลวง · aric.mfu.ac.th</div>
+  </div>
+  <div class="pg">17</div>
+</section>
+
+</div></div>
+<div id="grid"></div>
+
+<div id="bar">
+  <button id="prev" aria-label="สไลด์ก่อนหน้า">‹</button>
+  <div id="dots"></div>
+  <span id="cnt">01 / 17</span>
+  <button id="next" aria-label="สไลด์ถัดไป">›</button>
+  <button id="ov" aria-label="ดูภาพรวม" title="ภาพรวมทั้งหมด (G)">▦</button>
+  <span id="ver"></span>
+</div>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(stage.querySelectorAll('.s'));
+  var dots = document.getElementById('dots');
+  var cnt = document.getElementById('cnt');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i = 0;
+
+  slides.forEach(function(s, n){
+    var d = document.createElement('i');
+    d.addEventListener('click', function(){ go(n); });
+    dots.appendChild(d);
+  });
+  var dotEls = Array.prototype.slice.call(dots.children);
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function fmt(v, dec){ return v.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec}); }
+
+  // Numbers already show their final value; count-up only replays them when a slide is shown.
+  function countUp(slide){
+    if (reduce) return;
+    Array.prototype.forEach.call(slide.querySelectorAll('[data-count]'), function(el){
+      var to = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10);
+      var t0 = null, dur = 1100;
+      function step(t){
+        if (t0 === null) t0 = t;
+        var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(2, -10 * p);
+        el.textContent = fmt(p === 1 ? to : to * e, dec);
+        if (p < 1 && slide.classList.contains('play')) requestAnimationFrame(step);
+        else el.textContent = fmt(to, dec);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function go(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){ s.classList.toggle('on', k === i); s.classList.remove('play'); });
+    void slides[i].offsetWidth;            // restart entrance animations on every visit
+    slides[i].classList.add('play');
+    countUp(slides[i]);
+    Array.prototype.forEach.call(document.querySelectorAll('#stage video'), function(v){
+      if (slides[i].contains(v)) { try { v.currentTime = 0; var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } catch(e){} }
+      else v.pause();
+    });
+    dotEls.forEach(function(d, k){ d.classList.toggle('on', k === i); });
+    cnt.textContent = pad(i + 1) + ' / ' + pad(slides.length);
+    if (document.body.classList.contains('overview')) toggleOv();
+  }
+
+  function fit(){
+    var vp = document.getElementById('viewport');
+    var s = Math.min(vp.clientWidth / 1280, vp.clientHeight / 720) * 0.955;
+    stage.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  var qaFilm = document.getElementById('qaFilm'), qaSound = document.getElementById('qaSound');
+  if (qaFilm && qaSound) qaSound.addEventListener('click', function(e){
+    e.stopPropagation(); qaFilm.muted = !qaFilm.muted;
+    qaSound.setAttribute('aria-pressed', String(!qaFilm.muted));
+    qaSound.textContent = qaFilm.muted ? 'เปิดเสียง' : 'ปิดเสียง';
+    if (qaFilm.paused) qaFilm.play();
+  });
+  document.getElementById('prev').addEventListener('click', function(){ go(i - 1); });
+  document.getElementById('next').addEventListener('click', function(){ go(i + 1); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === ' ' && e.target.closest && e.target.closest('button, a')) return;   // let focused controls handle Space
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'r' || e.key === 'R') go(i);   // replay the current slide's animation
+    else if (e.key === 'g' || e.key === 'G' || e.key === 'Escape') toggleOv();
+  });
+
+  var built = false;
+  function buildGrid(){
+    var grid = document.getElementById('grid');
+    slides.forEach(function(s, n){
+      var t = document.createElement('div');
+      t.className = 'thumb';
+      var inner = document.createElement('div');
+      inner.className = 'inner';
+      var c = s.cloneNode(true);
+      c.classList.add('on');
+      c.classList.remove('play');
+      c.style.display = 'flex';
+      inner.appendChild(c);
+      t.appendChild(inner);
+      var cap = document.createElement('div');
+      cap.className = 'cap';
+      cap.innerHTML = '<b>' + pad(n + 1) + '</b><span>' + s.dataset.cap + '</span>';
+      t.appendChild(cap);
+      t.addEventListener('click', function(){ go(n); });
+      grid.appendChild(t);
+    });
+    built = true;
+  }
+  function scaleThumbs(){
+    Array.prototype.forEach.call(document.querySelectorAll('.thumb'), function(t){
+      t.querySelector('.inner').style.transform = 'scale(' + (t.clientWidth / 1280) + ')';
+    });
+  }
+  function toggleOv(){
+    if (!built) buildGrid();
+    document.body.classList.toggle('overview');
+    if (document.body.classList.contains('overview')) scaleThumbs();
+  }
+  document.getElementById('ov').addEventListener('click', toggleOv);
+  window.addEventListener('resize', function(){ if (built) scaleThumbs(); });
+
+  // hide the control bar while presenting; any mouse move brings it back
+  var idleT; function wake(){ document.body.classList.remove('idle'); clearTimeout(idleT); idleT=setTimeout(function(){ document.body.classList.add('idle'); }, 2500); }
+  ['mousemove','mousedown','touchstart'].forEach(function(ev){ document.addEventListener(ev, wake, {passive:true}); }); wake();
+
+  go(0);
+
+  // GitHub Pages serves max-age=600, so a browser may show a copy up to 10 min old.
+  // Ask the server for the current version (bypassing the cache); if it is newer,
+  // reload at a URL the browser has not cached. Bump deck-version on every publish.
+  var meta = document.querySelector('meta[name="deck-version"]');
+  var mine = meta ? meta.content : '';
+  document.getElementById('ver').textContent = 'v' + mine;
+  if (location.protocol.indexOf('http') === 0 && window.fetch) {
+    fetch(location.pathname + '?check=' + Date.now(), {cache: 'no-store'})
+      .then(function(r){ return r.ok ? r.text() : ''; })
+      .then(function(t){
+        var m = t.match(/name="deck-version" content="([^"]+)"/);
+        if (m && m[1] !== mine) location.replace(location.pathname + '?v=' + encodeURIComponent(m[1]) + location.hash);
+      })
+      .catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
