@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="deck-version" content="2026-12-10.2">
+<meta name="deck-version" content="2026-12-10.3">
 <meta name="description" content="สรุปข้อเสนอโครงการศูนย์นวัตกรรมด้านปัญญาประดิษฐ์และหุ่นยนต์ มหาวิทยาลัยแม่ฟ้าหลวง (MFU-ARIC) ปีงบประมาณ 2571-2575">
 <link rel="icon" type="image/svg+xml" href="aric_logo_mark.svg">
 <title>MFU-ARIC · ข้อเสนอโครงการต่อปลัดกระทรวง อว.</title>
@@ -309,6 +309,7 @@ table.t{font-size:17px} table.t th{font-size:14.5px;padding:9px 10px} table.t td
 body.idle #bar{opacity:0;pointer-events:none}
 body.idle{cursor:none}
 .grid4 .card p{font-size:17.5px}
+#bar #fs{font-size:16px}
 
 /* ---------- visual figures (round 2) ---------- */
 /* gap bars */
@@ -985,6 +986,7 @@ body.idle{cursor:none}
   <span id="cnt">01 / 19</span>
   <button id="next" aria-label="สไลด์ถัดไป">›</button>
   <button id="ov" aria-label="ดูภาพรวม" title="ภาพรวมทั้งหมด (G)">▦</button>
+  <button id="fs" aria-label="เต็มจอ" title="เต็มจอ (F)">⛶</button>
   <span id="ver"></span>
 </div>
 
@@ -1100,6 +1102,18 @@ body.idle{cursor:none}
     if (document.body.classList.contains('overview')) scaleThumbs();
   }
   document.getElementById('ov').addEventListener('click', toggleOv);
+
+  // full screen: button or F key; works in Chrome, Edge, Safari
+  var fsBtn = document.getElementById('fs'), de = document.documentElement;
+  function isFs(){ return document.fullscreenElement || document.webkitFullscreenElement; }
+  function toggleFs(){
+    if (isFs()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+    else { var r = de.requestFullscreen || de.webkitRequestFullscreen; if (r) { var p = r.call(de); if (p && p.catch) p.catch(function(){}); } }
+  }
+  function fsIcon(){ fsBtn.textContent = isFs() ? '✕' : '⛶'; fsBtn.title = isFs() ? 'ออกจากเต็มจอ (F)' : 'เต็มจอ (F)'; setTimeout(fit, 60); }
+  fsBtn.addEventListener('click', function(e){ e.stopPropagation(); toggleFs(); });
+  document.addEventListener('fullscreenchange', fsIcon); document.addEventListener('webkitfullscreenchange', fsIcon);
+  document.addEventListener('keydown', function(e){ if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); toggleFs(); } });
   window.addEventListener('resize', function(){ if (built) scaleThumbs(); });
 
   // hide the control bar while presenting; any mouse move brings it back
