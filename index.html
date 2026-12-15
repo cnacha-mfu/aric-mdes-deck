@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="deck-version" content="2026-12-11.6">
+<meta name="deck-version" content="2026-12-15.1">
 <meta name="description" content="สรุปข้อเสนอโครงการศูนย์นวัตกรรมด้านปัญญาประดิษฐ์และหุ่นยนต์ มหาวิทยาลัยแม่ฟ้าหลวง (MFU-ARIC) ปีงบประมาณ 2571-2575">
 <link rel="icon" type="image/svg+xml" href="aric_logo_mark.svg">
 <title>MFU-ARIC · ข้อเสนอโครงการต่อปลัดกระทรวง อว.</title>
@@ -479,6 +479,30 @@ ul.bl li:has(.lic)::before{display:none}
 .marr svg{width:22px;height:22px}
 .mlead{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:18px;color:var(--ink)}
 .mlead b{color:var(--red);font-weight:600}
+.selfrel{position:relative;display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;gap:20px;width:100%;perspective:1000px;perspective-origin:50% -60%;padding:4px 6px 20px}
+.selfrel::before{content:"";position:absolute;left:2%;right:2%;bottom:0;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(74,63,51,.28),rgba(74,63,51,0));filter:blur(2px)}
+.selfrel .blk{position:relative;transform-style:preserve-3d;transform:rotateX(16deg) rotateY(var(--ry,0deg));border-radius:6px;background:#fff;border:1px solid #E6DCCB;padding:12px 16px 12px;font-size:15.5px;font-weight:300;color:var(--ink2);line-height:1.42;
+ box-shadow:0 1px 0 #EADFCC,0 2px 0 #E3D6C0,0 3px 0 #DCCDB4,0 4px 0 #D5C4A9,0 5px 0 #CEBB9E,0 6px 0 #C7B293,0 7px 0 #C0A988,0 8px 0 #B9A07D,0 18px 22px rgba(60,40,20,.28)}
+.selfrel .blk::after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(255,255,255,0) 45%);pointer-events:none}
+.selfrel .blk b{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.selfrel .blk b svg{width:22px;height:22px;color:var(--red)}
+.selfrel .hd{background:linear-gradient(150deg,#C8323F,#93202B);border-color:#7A1C1C;color:#fff;font-size:18.5px;font-weight:600;line-height:1.3;display:flex;align-items:center;gap:12px;
+ box-shadow:0 1px 0 #8A1E27,0 2px 0 #821B24,0 3px 0 #7A1921,0 4px 0 #72171E,0 5px 0 #6A151C,0 6px 0 #621319,0 7px 0 #5A1117,0 8px 0 #520F15,0 18px 22px rgba(90,15,20,.38)}
+.selfrel .hd svg{width:34px;height:34px;flex:none;color:#F3D48A}
+.selfrel .hd small{display:block;font-size:13px;font-weight:400;color:#F8DCC0;letter-spacing:.02em}
+.s.play .selfrel .blk{animation:lift3d .9s var(--ease) both;animation-delay:var(--d,0ms)}
+@keyframes lift3d{from{opacity:0;transform:rotateX(78deg) rotateY(var(--ry,0deg)) translateY(26px)}to{opacity:1;transform:rotateX(16deg) rotateY(var(--ry,0deg))}}
+.s.play .selfrel .hd svg{animation:flagwave 2.4s ease-in-out 1.8s infinite}
+@keyframes flagwave{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg) scale(1.06)}}
+.s-exec .head .sub{margin-top:2px}
+.s-exec .kpi .big{font-size:38px}
+.s-exec .kpi .lbl{font-size:15px;margin-top:4px;line-height:1.35}
+.s-exec .card{padding:12px 18px;gap:4px}
+.s-exec .card h3{font-size:19px}
+.s-exec .card p{font-size:15.5px;line-height:1.42}
+.s-exec .selfrel .blk{font-size:14.5px;padding:10px 14px}
+.s-exec .selfrel .blk b{font-size:16px}
+.s-exec .selfrel .hd{font-size:17px}
 .rchart text{font-family:var(--sans)}
 .rbig{font-family:var(--mono);font-weight:600;font-size:84px;line-height:.95;color:var(--gold2);letter-spacing:-.03em}
 .rrow{display:grid;grid-template-columns:34px 118px 1fr;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--rule2)}
@@ -582,9 +606,9 @@ ul.bl li:has(.lic)::before{display:none}
           <p>แปลงชิปและพลังประมวลผลเป็นระบบที่ใช้กับงานจริง สอดคล้อง <b>Frontier AI</b> ด้าน AI in Health และ AI in Manufacturing</p></div>
         <div class="marr a-fade" style="--d:1300ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
         <div class="mnode a-rise" style="--d:1400ms"><div class="k">ผู้ใช้ปลายทาง</div><h3>โรงพยาบาล · SME · อุตสาหกรรม</h3>
-          <p>สังคมสูงวัยระดับสุดยอด แรงงานลดลง · ต้องการทั้งระบบ AI และ<b>คนที่ใช้เป็น</b></p></div>
+          <p>สังคมสูงวัยระดับสุดยอด แรงงานลดลง · ต้องการทั้งระบบ AI และ<b>คนที่ใช้เป็น</b> · ปัจจุบันพึ่งผู้ให้บริการในกรุงเทพฯ หรือผู้จำหน่ายต่างประเทศ</p></div>
       </div>
-      <div class="mlead a-fade" style="--d:1700ms"><svg width="26" height="26" style="color:var(--red)" aria-hidden="true"><use href="#i-target"/></svg><span>ประเทศลงทุนต้นน้ำแล้ว · <b>MFU-ARIC เชื่อมการลงทุนนั้นกับผู้ใช้จริงในภาคเหนือและลุ่มน้ำโขง</b></span></div>
+      <div class="mlead a-fade" style="--d:1700ms"><svg width="26" height="26" style="color:var(--red)" aria-hidden="true"><use href="#i-target"/></svg><span>ประเทศลงทุนต้นน้ำแล้ว · <b>MFU-ARIC เชื่อมการลงทุนนั้นกับผู้ใช้จริงในภาคเหนือและลุ่มน้ำโขง</b> ด้วยเทคโนโลยีและคนไทย <b>ลดการนำเข้าเทคโนโลยีและบุคลากรจากต่างประเทศ</b></span></div>
     </div>
     <div class="src" style="margin-top:auto">ที่มา: PwC · IFR · ETDA และ สวทช. (2567) · สอวช. (Siam Silica, ก.ค.–ต.ค. 2569) · ข้อเสนอโครงการ ข้อ 1</div>
   </div>
@@ -592,23 +616,29 @@ ul.bl li:has(.lic)::before{display:none}
 </section>
 
 <!-- ═══════════ 2 · EXEC SUMMARY ═══════════ -->
-<section class="s" data-cap="สรุปสำหรับผู้บริหาร">
+<section class="s s-exec" data-cap="สรุปสำหรับผู้บริหาร">
   <div class="brand" aria-hidden="true"><img class="mfu" src="mfu_logo.png" alt=""><span class="sep"></span><img class="aric" src="aric_logo_horizontal.svg" alt=""></div>
   <div class="prog" style="--p:15.0%"></div>
   <div class="head"><div class="eyebrow">สรุปสำหรับผู้บริหาร · ARIC ในภาพใหญ่ของประเทศ</div>
     <h1 class="t">ศูนย์ AI และหุ่นยนต์ระดับภูมิภาคแห่งแรกของภาคเหนือ<br>ผลิตกำลังคน สร้างนวัตกรรม เชื่อมโยงลุ่มน้ำโขง</h1>
     <div class="sub">ต่อยอดการลงทุนต้นน้ำของประเทศ (Siam Silica · ศูนย์ข้อมูล) ด้วย<b>ชั้นการประยุกต์ AI และหุ่นยนต์</b> และกำลังคนที่ภูมิภาคต้องการ</div></div>
-  <div class="body" style="flex-direction:column;gap:26px">
+  <div class="body" style="flex-direction:column;gap:16px">
     <div class="grid4">
       <div class="kpi a-rise" style="--d:100ms"><svg class="kic" aria-hidden="true"><use href="#i-cap"/></svg><div class="big" data-count="500">500</div><div class="lbl">บัณฑิต AI/หุ่นยนต์ สะสม 5 ปี</div></div>
       <div class="kpi a-rise" style="--d:200ms"><svg class="kic" aria-hidden="true"><use href="#i-users"/></svg><div class="big" data-count="880">880</div><div class="lbl">ผู้รับการอบรมต่อปี<br>(ภายใน 80 · ภายนอก 800)</div></div>
       <div class="kpi g a-rise" style="--d:300ms"><svg class="kic" aria-hidden="true"><use href="#i-chip"/></svg><div class="big" data-count="104">104</div><div class="lbl">GPU สำหรับวิจัยและอนุมาน<br>เปิดให้หน่วยงานในภูมิภาคใช้ร่วม</div></div>
-      <div class="kpi b a-rise" style="--d:400ms"><svg class="kic" aria-hidden="true"><use href="#i-rocket"/></svg><div class="big" data-count="20">20</div><div class="lbl">ทีมสตาร์ทอัพบ่มเพาะ และ<br>โครงการ PoC กับเอกชน 20 โครงการ</div></div>
+      <div class="kpi b a-rise" style="--d:400ms"><svg class="kic" aria-hidden="true"><use href="#i-rocket"/></svg><div class="big" data-count="20">20</div><div class="lbl">ทีมสตาร์ทอัพบ่มเพาะ<br>และ PoC กับเอกชน 20 โครงการ</div></div>
     </div>
     <div class="grid3 a-rise" style="--d:550ms">
       <div class="card red"><svg class="cic" aria-hidden="true"><use href="#i-coins"/></svg><div class="k">สิ่งที่ขอ</div><h3>599,150,000 บาท ใน 5 ปี</h3><p>ครุภัณฑ์ <b>250 ล้านบาท</b> จัดหาในปีแรกปีเดียว ปีที่ 2–5 เป็น<b>ค่าดำเนินการเท่านั้น</b> ประมาณ 68–72 ล้านบาทต่อปี</p></div>
       <div class="card gold"><svg class="cic" aria-hidden="true"><use href="#i-layers"/></svg><div class="k">สิ่งที่ได้</div><h3>โครงสร้างพื้นฐาน + คน + ระบบนิเวศ</h3><p>คลัสเตอร์ GPU ห้องปฏิบัติการหุ่นยนต์ 5 ห้อง ทีมปฏิบัติการ 24 คน และโปรแกรมฝึกอบรม บ่มเพาะ และที่ปรึกษาอุตสาหกรรม</p></div>
       <div class="card blue"><svg class="cic" aria-hidden="true"><use href="#i-building"/></svg><div class="k">ความพร้อม</div><h3>อาคาร หลักสูตร และผลงานจริง</h3><p>อาคาร S7 ปรับปรุงด้วยงบ 49.3 ล้านบาท (ปี 2570) · 8 หลักสูตร · ต้นแบบ AI การแพทย์ 3 ระบบผ่าน TRL 6</p></div>
+    </div>
+    <div class="selfrel">
+      <div class="blk hd" style="--d:700ms;--ry:9deg"><svg aria-hidden="true"><use href="#i-flag"/></svg><span><small>ผลต่อประเทศ</small>ลดการนำเข้าเทคโนโลยี<br>และบุคลากรจากต่างประเทศ</span></div>
+      <div class="blk" style="--d:850ms;--ry:4deg"><b><svg aria-hidden="true"><use href="#i-chip"/></svg>เทคโนโลยี</b>พัฒนา AI และหุ่นยนต์ที่เข้าใจภาษา ข้อมูล และกฎระเบียบไทยเอง แทนการซื้อระบบสำเร็จรูป</div>
+      <div class="blk" style="--d:1000ms;--ry:-4deg"><b><svg aria-hidden="true"><use href="#i-users"/></svg>บุคลากร</b>บัณฑิต 500 คน และผู้ผ่านการอบรมภายนอกราว 4,000 คนใน 5 ปี แทนการจ้างผู้เชี่ยวชาญต่างชาติ</div>
+      <div class="blk" style="--d:1150ms;--ry:-9deg"><b><svg aria-hidden="true"><use href="#i-bulb"/></svg>ระยะยาว</b>สร้างเทคโนโลยีต้นแบบของตนเอง เป็นที่ปรึกษาให้ SME โรงพยาบาล และอุตสาหกรรม</div>
     </div>
   </div>
   <div class="pg">3</div>
@@ -620,7 +650,7 @@ ul.bl li:has(.lic)::before{display:none}
   <div class="prog" style="--p:20.0%"></div>
   <div class="head"><div class="eyebrow">แนวคิดของศูนย์ · ตำแหน่งทางยุทธศาสตร์</div>
     <h1 class="t">สร้าง<span class="red">สมอง</span> ไม่สร้างแขนกล</h1>
-    <div class="sub">ไทยแข่งผลิตฮาร์ดแวร์หุ่นยนต์กับจีนไม่ได้ แต่ <b>ชั้นการประยุกต์</b> ที่ต้องใช้ข้อมูล ภาษา กฎระเบียบ และบริบทไทย ยังว่างอยู่ ARIC จึงพัฒนาชั้น L3–L4 ของ Physical AI</div></div>
+    <div class="sub">ไทยแข่งผลิตฮาร์ดแวร์หุ่นยนต์กับจีนไม่ได้ แต่ <b>ชั้นการประยุกต์</b> ที่ต้องใช้ข้อมูล ภาษา กฎระเบียบ และบริบทไทย ยังว่างอยู่ ARIC จึงพัฒนาชั้น L3–L4 ของ Physical AI <b>ด้วยคนไทย แทนการนำเข้าทั้งเทคโนโลยีและผู้เชี่ยวชาญ</b></div></div>
   <div class="body" style="gap:36px">
     <div style="flex:1.55;display:flex;gap:22px;align-items:flex-end">
       <svg class="arm" viewBox="0 0 230 420" width="230" height="420" role="img" aria-label="แขนกลสีเทาคือฮาร์ดแวร์ที่ซื้อได้ ส่วนชิปสีแดงคือสมองที่ ARIC สร้าง ส่งสัญญาณไปควบคุมทุกข้อต่อ">
@@ -665,7 +695,7 @@ ul.bl li:has(.lic)::before{display:none}
       <div class="a-rise" style="--d:600ms;margin-top:auto">
         <div style="font-size:15.5px;font-weight:600">ครุภัณฑ์ 250 ล้านบาท จึงลงที่ "สมอง"</div>
         <div class="split2 a-wipe" style="--d:900ms"><div style="width:64.2%;background:var(--red)">GPU 64%</div><div style="width:15.8%;background:var(--red-m)">หุ่น 16%</div><div style="width:20%;background:var(--tan)">อื่น 20%</div></div>
-        <div class="note" style="margin-top:6px">หุ่นยนต์เป็นแพลตฟอร์มทดสอบ ไม่ใช่สิ่งที่ผลิต</div>
+        <div class="note" style="margin-top:6px">หุ่นยนต์เป็นแพลตฟอร์มทดสอบ ไม่ใช่สิ่งที่ผลิต<br><b>สมองสร้างเองในประเทศ ไม่ต้องนำเข้าระบบสำเร็จรูป</b></div>
       </div>
     </div>
   </div>
